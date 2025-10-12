@@ -1,226 +1,232 @@
- (cd "$(git rev-parse --show-toplevel)" && git apply --3way <<'EOF' 
-diff --git a/index.html b/index.html
-new file mode 100644
-index 0000000000000000000000000000000000000000..de9aad425fd77215fe6e3efc8fafa9ccc4a12b60
---- /dev/null
-+++ b/index.html
-@@ -0,0 +1,216 @@
-+<!DOCTYPE html>
-+<html lang="en">
-+<head>
-+  <meta charset="UTF-8" />
-+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-+  <title>Janier Alejandro Banguera Correa | Backend & Cloud Engineer</title>
-+  <link rel="stylesheet" href="styles.css" />
-+  <link rel="preconnect" href="https://fonts.googleapis.com">
-+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-+</head>
-+<body>
-+  <div class="page">
-+    <header class="hero">
-+      <div class="hero__content">
-+        <p class="hero__eyebrow">Backend & Cloud Engineer</p>
-+        <h1 class="hero__title">Janier Alejandro Banguera Correa</h1>
-+        <p class="hero__subtitle">
-+          Software Developer and Computer Science Engineer with 6+ years building resilient backend ecosystems, cloud-native
-+          infrastructure, and technical leadership for high-impact products in e-commerce, digital payments, and cybersecurity.
-+        </p>
-+        <div class="hero__tags" aria-label="Primary skill tags">
-+          <span class="tag">Python</span>
-+          <span class="tag">FastAPI</span>
-+          <span class="tag">Django</span>
-+          <span class="tag">AWS</span>
-+          <span class="tag">Docker</span>
-+          <span class="tag">Microservices</span>
-+          <span class="tag">Event-Driven</span>
-+          <span class="tag">CI/CD</span>
-+        </div>
-+      </div>
-+      <aside class="hero__contact" aria-label="Contact details">
-+        <div class="contact-card">
-+          <p class="contact-card__location">Jamundí – Valle del Cauca, Colombia</p>
-+          <a class="contact-card__link" href="mailto:aljyque95@gmail.com">aljyque95@gmail.com</a>
-+          <a class="contact-card__link" href="tel:+573134199115">(57) 313 419 9115</a>
-+          <a class="contact-card__link" href="https://www.linkedin.com/in/janier-alejandro-banguera-correa-058665b1/" target="_blank" rel="noopener">LinkedIn</a>
-+          <a class="contact-card__link" href="https://github.com/acorrea-B" target="_blank" rel="noopener">GitHub</a>
-+        </div>
-+      </aside>
-+    </header>
-+
-+    <main>
-+      <section class="metrics" aria-labelledby="metrics-heading">
-+        <div class="section-heading">
-+          <h2 id="metrics-heading">Impact at a Glance</h2>
-+          <p>Highlights from leading backend modernization initiatives and cloud automation programs.</p>
-+        </div>
-+        <div class="metrics__grid">
-+          <article class="metric-card" aria-label="Years of experience">
-+            <span class="metric-card__label">Years in backend</span>
-+            <span class="metric-card__value">6+</span>
-+            <span class="metric-card__description">Delivering production-grade services with Python, Docker, and AWS across regulated industries.</span>
-+          </article>
-+          <article class="metric-card" aria-label="Cost savings achievement">
-+            <span class="metric-card__label">Cost reduction</span>
-+            <span class="metric-card__value">99%</span>
-+            <span class="metric-card__description">Optimized cloud infrastructure spend while scaling services for 10M+ mobile users.</span>
-+          </article>
-+          <article class="metric-card" aria-label="High-volume notifications">
-+            <span class="metric-card__label">Push throughput</span>
-+            <span class="metric-card__value">2M+</span>
-+            <span class="metric-card__description">Delivered notifications in under 5 minutes using event-driven pipelines and containerized workloads.</span>
-+          </article>
-+        </div>
-+      </section>
-+
-+      <section class="profile" aria-labelledby="profile-heading">
-+        <div class="section-heading">
-+          <h2 id="profile-heading">Professional Profile</h2>
-+        </div>
-+        <p class="profile__summary">
-+          Software Developer and Computer Science Engineer from Universidad Colegio Mayor del Cauca focused on backend
-+          architecture, cloud scalability, and technical leadership. Experienced in requirements analysis, designing resilient
-+          services, integrating payments, and collaborating across multidisciplinary teams to launch reliable digital products.
-+        </p>
-+      </section>
-+
-+      <section class="skills" aria-labelledby="skills-heading">
-+        <div class="section-heading">
-+          <h2 id="skills-heading">Technical Skills</h2>
-+          <p>Tools and platforms used to deliver performant and observable backend solutions.</p>
-+        </div>
-+        <div class="skills__grid">
-+          <article class="skill-card">
-+            <h3>Languages & Frameworks</h3>
-+            <p>Python (FastAPI, Django, Flask), Ruby, Go, Java (basic), JavaScript.</p>
-+          </article>
-+          <article class="skill-card">
-+            <h3>Cloud & Infrastructure</h3>
-+            <p>AWS (CDK, Lambda, ECS, EC2, SQS, EventBridge), Docker, IaC, monitoring & traceability.</p>
-+          </article>
-+          <article class="skill-card">
-+            <h3>Data & Integrations</h3>
-+            <p>PostgreSQL, Oracle, MongoDB, DynamoDB, REST/GraphQL/Protobuf APIs, payment gateways.</p>
-+          </article>
-+          <article class="skill-card">
-+            <h3>Quality & Delivery</h3>
-+            <p>Pytest, Unittest, RSpec, GitHub Actions, Git/GitHub/Bitbucket, agile collaboration.</p>
-+          </article>
-+        </div>
-+      </section>
-+
-+      <section class="experience" aria-labelledby="experience-heading">
-+        <div class="section-heading">
-+          <h2 id="experience-heading">Experience</h2>
-+          <p>Leading backend initiatives from concept to production with measurable business impact.</p>
-+        </div>
-+        <div class="timeline">
-+          <article class="timeline__item">
-+            <header class="timeline__header">
-+              <div>
-+                <h3>OMNI.PRO Colombia</h3>
-+                <p class="timeline__role">Python Engineer · Feb 2023 – Present</p>
-+              </div>
-+              <span class="timeline__tag">AWS CDK</span>
-+            </header>
-+            <ul class="timeline__details">
-+              <li>Led redesign of the Order Management System, delivering a microservices platform on AWS with API Gateway, ECS, PostgreSQL, and MongoDB.</li>
-+              <li>Directed backend for Mexico's largest client mobile app, enabling 10M+ users with streamlined containerized services.</li>
-+              <li>Cut infrastructure costs by 99% and engineered high-volume notification delivery reaching 2M+ users in minutes.</li>
-+            </ul>
-+          </article>
-+
-+          <article class="timeline__item">
-+            <header class="timeline__header">
-+              <div>
-+                <h3>Tpaga</h3>
-+                <p class="timeline__role">Python Engineer · Sep 2021 – Feb 2023</p>
-+              </div>
-+              <span class="timeline__tag">Digital Payments</span>
-+            </header>
-+            <ul class="timeline__details">
-+              <li>Developed and maintained multilingual backend services in Python and Ruby for a digital wallet serving 2M+ active users.</li>
-+              <li>Coordinated banking and payment gateway integrations, including Mercado Pago, boosting reliability of core transactions.</li>
-+              <li>Recognized for consistent delivery, team organization, and ongoing infrastructure improvements.</li>
-+            </ul>
-+          </article>
-+
-+          <article class="timeline__item">
-+            <header class="timeline__header">
-+              <div>
-+                <h3>Namtrik Development</h3>
-+                <p class="timeline__role">Python Engineer · Sep 2019 – Sep 2021</p>
-+              </div>
-+              <span class="timeline__tag">Digital Signatures</span>
-+            </header>
-+            <ul class="timeline__details">
-+              <li>Architected and implemented the Rúbrica digital signature system with Django, Java, and Vue.js hosted on AWS.</li>
-+              <li>Automated deployments and guided the platform to production, becoming the first digital signature system built in the Cauca region.</li>
-+              <li>Enhanced security and reliability of digital loan validation for regional companies.</li>
-+            </ul>
-+          </article>
-+        </div>
-+      </section>
-+
-+      <section class="repos" aria-labelledby="repo-heading">
-+        <div class="section-heading">
-+          <h2 id="repo-heading">Highlighted Work</h2>
-+          <p>Selected projects and initiatives that illustrate end-to-end ownership of backend and cloud solutions.</p>
-+        </div>
-+        <div class="repos__grid">
-+          <article class="repo-card">
-+            <div class="repo-card__header">
-+              <h3>OMS Modernization</h3>
-+              <span class="repo-card__tag">Microservices</span>
-+            </div>
-+            <p class="repo-card__description">Containerized FastAPI services orchestrated on AWS ECS with CDK, enabling scalable order flows and observability dashboards.</p>
-+            <ul class="repo-card__meta">
-+              <li><strong>Role:</strong> Technical lead</li>
-+              <li><strong>Focus:</strong> AWS CDK, Docker, event-driven architecture</li>
-+            </ul>
-+          </article>
-+
-+          <article class="repo-card">
-+            <div class="repo-card__header">
-+              <h3>Digital Wallet Integrations</h3>
-+              <span class="repo-card__tag">Payments</span>
-+            </div>
-+            <p class="repo-card__description">Python and Ruby services integrating banking partners and Mercado Pago, improving service payments and settlement reliability.</p>
-+            <ul class="repo-card__meta">
-+              <li><strong>Role:</strong> Team lead</li>
-+              <li><strong>Focus:</strong> API orchestration, CI/CD, monitoring</li>
-+            </ul>
-+          </article>
-+
-+          <article class="repo-card">
-+            <div class="repo-card__header">
-+              <h3>Rúbrica Digital Signatures</h3>
-+              <span class="repo-card__tag">Security</span>
-+            </div>
-+            <p class="repo-card__description">End-to-end digital signature platform with AWS infrastructure, Django backend, and Vue.js interface supporting regional lenders.</p>
-+            <ul class="repo-card__meta">
-+              <li><strong>Role:</strong> Lead engineer</li>
-+              <li><strong>Focus:</strong> AWS architecture, automation, compliance</li>
-+            </ul>
-+          </article>
-+        </div>
-+      </section>
-+    </main>
-+
-+    <footer class="footer">
-+      <div>
-+        <h2 class="footer__heading">Let’s build resilient platforms together</h2>
-+        <p>Open to backend leadership roles, technical consulting, and cloud modernization projects.</p>
-+      </div>
-+      <div class="footer__contact">
-+        <a href="mailto:aljyque95@gmail.com" class="footer__link">aljyque95@gmail.com</a>
-+        <a href="https://www.linkedin.com/in/janier-alejandro-banguera-correa-058665b1/" target="_blank" rel="noopener" class="footer__link">LinkedIn</a>
-+        <a href="https://github.com/acorrea-B" target="_blank" rel="noopener" class="footer__link">GitHub</a>
-+      </div>
-+    </footer>
-+  </div>
-+</body>
-+</html>
- 
-EOF
-)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janier Alejandro Banguera Correa | Backend & Cloud Engineer</title>
+  <link rel="stylesheet" href="https://acorrea-b.github.io/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Backend & Cloud Engineer</p>
+        <h1 class="hero__title">Janier Alejandro Banguera Correa</h1>
+        <p class="hero__subtitle">
+          Software Developer and Computer Science Engineer with 6+ years building resilient backend ecosystems, cloud-native
+          infrastructure, and technical leadership for high-impact products in e-commerce, digital payments, and cybersecurity.
+        </p>
+        <div class="hero__tags" aria-label="Primary skill tags">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Django</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Microservices</span>
+          <span class="tag">Event-Driven</span>
+          <span class="tag">CI/CD</span>
+        </div>
+      </div>
+      <aside class="hero__contact" aria-label="Contact details">
+        <div class="contact-card">
+          <p class="contact-card__location">Jamundí – Valle del Cauca, Colombia</p>
+          <a class="contact-card__link" href="mailto:aljyque95@gmail.com">aljyque95@gmail.com</a>
+          <a class="contact-card__link" href="tel:+573134199115">(57) 313 419 9115</a>
+          <a class="contact-card__link" href="https://www.linkedin.com/in/janier-alejandro-banguera-correa-058665b1/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="contact-card__link" href="https://github.com/acorrea-B" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </aside>
+    </header>
+
+    <main>
+      <section class="metrics" aria-labelledby="metrics-heading">
+        <div class="section-heading">
+          <h2 id="metrics-heading">Impact at a Glance</h2>
+          <p>Highlights from leading backend modernization initiatives and cloud automation programs.</p>
+        </div>
+        <div class="metrics__grid">
+          <article class="metric-card" aria-label="Years of experience">
+            <span class="metric-card__label">Years in backend</span>
+            <span class="metric-card__value">6+</span>
+            <span class="metric-card__description">Delivering production-grade services with Python, Docker, and AWS across regulated industries.</span>
+          </article>
+          <article class="metric-card" aria-label="Cost savings achievement">
+            <span class="metric-card__label">Cost reduction</span>
+            <span class="metric-card__value">99%</span>
+            <span class="metric-card__description">Optimized cloud infrastructure spend while scaling services for 10M+ mobile users.</span>
+          </article>
+          <article class="metric-card" aria-label="High-volume notifications">
+            <span class="metric-card__label">Push throughput</span>
+            <span class="metric-card__value">2M+</span>
+            <span class="metric-card__description">Delivered notifications in under 5 minutes using event-driven pipelines and containerized workloads.</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="profile" aria-labelledby="profile-heading">
+        <div class="section-heading">
+          <h2 id="profile-heading">Professional Profile</h2>
+        </div>
+        <p class="profile__summary">
+          Software Developer and Computer Science Engineer from Universidad Colegio Mayor del Cauca focused on backend
+          architecture, cloud scalability, and technical leadership. Experienced in requirements analysis, designing resilient
+          services, integrating payments, and collaborating across multidisciplinary teams to launch reliable digital products.
+        </p>
+      </section>
+
+      <section class="skills" aria-labelledby="skills-heading">
+        <div class="section-heading">
+          <h2 id="skills-heading">Technical Skills</h2>
+          <p>Tools and platforms used to deliver performant and observable backend solutions.</p>
+        </div>
+        <div class="skills__grid">
+          <article class="skill-card">
+            <h3>Languages & Frameworks</h3>
+            <p>Python (FastAPI, Django, Flask), Ruby, Go, Java (basic), JavaScript.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Cloud & Infrastructure</h3>
+            <p>AWS (CDK, Lambda, ECS, EC2, SQS, EventBridge), Docker, IaC, monitoring & traceability.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Data & Integrations</h3>
+            <p>PostgreSQL, Oracle, MongoDB, DynamoDB, REST/GraphQL/Protobuf APIs, payment gateways.</p>
+          </article>
+          <article class="skill-card">
+            <h3>Quality & Delivery</h3>
+            <p>Pytest, Unittest, RSpec, GitHub Actions, Git/GitHub/Bitbucket, agile collaboration.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="experience" aria-labelledby="experience-heading">
+        <div class="section-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <p>Leading backend initiatives from concept to production with measurable business impact.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline__item">
+            <header class="timeline__header">
+              <div>
+                <h3>KIU Systems</h3>
+                <p class="timeline__role">Senior Python Engineer · Oct 2025 – Present</p>
+              </div>
+              <span class="timeline__tag">Skills Pending</span>
+            </header>
+            <ul class="timeline__details">
+              <li>Leading onboarding efforts to define the skill matrix, delivery roadmap, and backend architecture foundations for upcoming aviation products.</li>
+              <li>Coordinating with cross-functional teams to establish standards for Python microservices, observability, and CI/CD automation.</li>
+              <li>Partnering with leadership to finalize the technology stack and prioritize initiatives that will drive measurable impact.</li>
+            </ul>
+          </article>
+
+          <article class="timeline__item">
+            <header class="timeline__header">
+              <div>
+                <h3>OMNI.PRO Colombia</h3>
+                <p class="timeline__role">Python Engineer · Feb 2023 – Oct 2025</p>
+              </div>
+              <span class="timeline__tag">AWS CDK</span>
+            </header>
+            <ul class="timeline__details">
+              <li>Led redesign of the Order Management System, delivering a microservices platform on AWS with API Gateway, ECS, PostgreSQL, and MongoDB.</li>
+              <li>Directed backend for Mexico's largest client mobile app, enabling 10M+ users with streamlined containerized services.</li>
+              <li>Cut infrastructure costs by 99% and engineered high-volume notification delivery reaching 2M+ users in minutes.</li>
+            </ul>
+          </article>
+
+          <article class="timeline__item">
+            <header class="timeline__header">
+              <div>
+                <h3>Tpaga</h3>
+                <p class="timeline__role">Python Engineer · Sep 2021 – Feb 2023</p>
+              </div>
+              <span class="timeline__tag">Digital Payments</span>
+            </header>
+            <ul class="timeline__details">
+              <li>Developed and maintained multilingual backend services in Python and Ruby for a digital wallet serving 2M+ active users.</li>
+              <li>Coordinated banking and payment gateway integrations, including Mercado Pago, boosting reliability of core transactions.</li>
+              <li>Recognized for consistent delivery, team organization, and ongoing infrastructure improvements.</li>
+            </ul>
+          </article>
+
+          <article class="timeline__item">
+            <header class="timeline__header">
+              <div>
+                <h3>Namtrik Development</h3>
+                <p class="timeline__role">Python Engineer · Sep 2019 – Sep 2021</p>
+              </div>
+              <span class="timeline__tag">Digital Signatures</span>
+            </header>
+            <ul class="timeline__details">
+              <li>Architected and implemented the Rúbrica digital signature system with Django, Java, and Vue.js hosted on AWS.</li>
+              <li>Automated deployments and guided the platform to production, becoming the first digital signature system built in the Cauca region.</li>
+              <li>Enhanced security and reliability of digital loan validation for regional companies.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="repos" aria-labelledby="repo-heading">
+        <div class="section-heading">
+          <h2 id="repo-heading">Highlighted Work</h2>
+          <p>Selected projects and initiatives that illustrate end-to-end ownership of backend and cloud solutions.</p>
+        </div>
+        <div class="repos__grid">
+          <article class="repo-card">
+            <div class="repo-card__header">
+              <h3>OMS Modernization</h3>
+              <span class="repo-card__tag">Microservices</span>
+            </div>
+            <p class="repo-card__description">Containerized FastAPI services orchestrated on AWS ECS with CDK, enabling scalable order flows and observability dashboards.</p>
+            <ul class="repo-card__meta">
+              <li><strong>Role:</strong> Technical lead</li>
+              <li><strong>Focus:</strong> AWS CDK, Docker, event-driven architecture</li>
+            </ul>
+          </article>
+
+          <article class="repo-card">
+            <div class="repo-card__header">
+              <h3>Digital Wallet Integrations</h3>
+              <span class="repo-card__tag">Payments</span>
+            </div>
+            <p class="repo-card__description">Python and Ruby services integrating banking partners and Mercado Pago, improving service payments and settlement reliability.</p>
+            <ul class="repo-card__meta">
+              <li><strong>Role:</strong> Team lead</li>
+              <li><strong>Focus:</strong> API orchestration, CI/CD, monitoring</li>
+            </ul>
+          </article>
+
+          <article class="repo-card">
+            <div class="repo-card__header">
+              <h3>Rúbrica Digital Signatures</h3>
+              <span class="repo-card__tag">Security</span>
+            </div>
+            <p class="repo-card__description">End-to-end digital signature platform with AWS infrastructure, Django backend, and Vue.js interface supporting regional lenders.</p>
+            <ul class="repo-card__meta">
+              <li><strong>Role:</strong> Lead engineer</li>
+              <li><strong>Focus:</strong> AWS architecture, automation, compliance</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        <h2 class="footer__heading">Let’s build resilient platforms together</h2>
+        <p>Open to backend leadership roles, technical consulting, and cloud modernization projects.</p>
+      </div>
+      <div class="footer__contact">
+        <a href="mailto:aljyque95@gmail.com" class="footer__link">aljyque95@gmail.com</a>
+        <a href="https://www.linkedin.com/in/janier-alejandro-banguera-correa-058665b1/" target="_blank" rel="noopener" class="footer__link">LinkedIn</a>
+        <a href="https://github.com/acorrea-B" target="_blank" rel="noopener" class="footer__link">GitHub</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+
