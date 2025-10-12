@@ -32,6 +32,11 @@ body {
   gap: 80px;
 }
 
+main {
+  display: grid;
+  gap: 96px;
+}
+
 .hero {
   display: grid;
   grid-template-columns: minmax(280px, 2fr) minmax(220px, 1fr);
@@ -376,6 +381,10 @@ body {
   .page {
     padding: 48px 18px 80px;
     gap: 64px;
+  }
+
+  main {
+    gap: 72px;
   }
 
   .metric-card,
