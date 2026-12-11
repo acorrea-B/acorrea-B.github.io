@@ -36,12 +36,12 @@ const summaryClasses =
 
 /** Scroll-linked draw of the spine: fully drawn without JS or under reduced motion. */
 const spineClasses =
-  'absolute top-0 bottom-0 left-[21px] w-[3px] origin-top rounded-full bg-linear-to-b from-accent-fill to-evidence-text [transform:scaleY(var(--p,1))] in-[.js]:[--p:0] in-[.js]:motion-reduce:[--p:1]';
+  'absolute top-0 bottom-0 left-0 w-[3px] origin-top rounded-full bg-linear-to-b from-accent-fill to-evidence-text [transform:scaleY(var(--p,1))] in-[.js]:[--p:0] in-[.js]:motion-reduce:[--p:1]';
 
 /**
  * Interactive work timeline. One role is open at a time: activating a role (click, tap, Enter or
  * Space) opens it and closes the others; activating the open role closes it. The Expand all
- * toggle (aria-pressed) opens every role and lets each be closed on its own; Collapse all closes
+ * toggle (its label names the next action) opens every role and lets each be closed on its own; Collapse all closes
  * every role and returns to one open at a time. Opening never
  * depends on hover or focus, because the collapsing role above would slide the content from
  * under the pointer. Each role header is a real button inside a heading with aria-expanded and
@@ -115,13 +115,7 @@ export function Timeline({
           {labels && (
             // Inert without JavaScript, where every role is already open: hidden then.
             <div className="hidden in-[.js]:block">
-              <button
-                type="button"
-                data-tl-toggle
-                aria-pressed={all}
-                onClick={toggleAll}
-                className={buttonGhost}
-              >
+              <button type="button" data-tl-toggle onClick={toggleAll} className={buttonGhost}>
                 <Icon name={all ? 'chevrons-down-up' : 'chevrons-up-down'} size={16} />
                 <span>{all ? labels.collapse : labels.expand}</span>
               </button>
@@ -149,7 +143,7 @@ export function Timeline({
                     <Icon name="building-2" size={20} />
                   </span>
                   <div className="rounded-cards border border-line bg-surface">
-                    <h3>
+                    <h4>
                       <button
                         type="button"
                         id={`tl-b-${item.id}`}
@@ -196,7 +190,7 @@ export function Timeline({
                           <Icon name="chevron-down" size={20} />
                         </span>
                       </button>
-                    </h3>
+                    </h4>
                     <div
                       id={`tl-p-${item.id}`}
                       data-tl-panel

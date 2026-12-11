@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { getDictionary, locales } from '@/lib/i18n';
 
 import { content } from './index';
+import { RichTextError } from './rich';
 import { timelineItems } from './timeline';
 
 describe('timelineItems', () => {
@@ -41,5 +42,14 @@ describe('timelineItems', () => {
         for (const node of nodes) expect(node.text).not.toMatch(/\[\[|\]\]/);
       }
     }
+  });
+
+  it('throws a RichTextError naming the key when a dictionary entry is missing', () => {
+    const t = structuredClone(getDictionary('en')) as unknown as {
+      timeline: Record<number, Record<string, string>>;
+    };
+    delete t.timeline[2]!.a3;
+    expect(() => timelineItems(t as never)).toThrow(RichTextError);
+    expect(() => timelineItems(t as never)).toThrow(/timeline\.2\.a3/);
   });
 });

@@ -29,7 +29,7 @@ describe('Timeline markup', () => {
       for (const button of buttons) {
         const panel = host.querySelector(`#${button.getAttribute('aria-controls')}`);
         expect(panel, 'aria-controls points at a panel').not.toBeNull();
-        expect(button.closest('h3'), 'the button sits in a heading').not.toBeNull();
+        expect(button.closest('h4'), 'the button sits in a heading').not.toBeNull();
       }
       // The achievements of every role are in the markup, so no-JS readers get them all.
       expect(host.querySelectorAll('[data-tl-achievements] > li')).toHaveLength(7 + 8 + 5 + 5);
@@ -128,9 +128,9 @@ describe('Timeline expand all', () => {
   const roles = () => [...container.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')];
   const states = () => roles().map((b) => b.getAttribute('aria-expanded'));
 
-  it('renders a labelled toggle next to the heading, not pressed at first', () => {
+  it('renders a labelled toggle next to the heading; the label alone carries the state', () => {
     expect(toggle().textContent).toBe('Expand all');
-    expect(toggle().getAttribute('aria-pressed')).toBe('false');
+    expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     expect(toggle().hasAttribute('aria-expanded')).toBe(false);
     expect(container.querySelector('h3')?.textContent).toBe('Where I have worked');
   });
@@ -139,7 +139,7 @@ describe('Timeline expand all', () => {
     act(() => toggle().click());
     expect(states()).toEqual(['true', 'true', 'true', 'true']);
     expect(toggle().textContent).toBe('Collapse all');
-    expect(toggle().getAttribute('aria-pressed')).toBe('true');
+    expect(toggle().hasAttribute('aria-pressed')).toBe(false);
     act(() => toggle().click());
     expect(states()).toEqual(['false', 'false', 'false', 'false']);
     expect(toggle().textContent).toBe('Expand all');

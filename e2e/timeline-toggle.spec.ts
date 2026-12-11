@@ -23,14 +23,14 @@ test.describe('timeline expand all', () => {
         await page.goto(`/${lang}/`);
 
         await expect(toggle(page)).toHaveText(t.timeline.expand);
-        await expect(toggle(page)).toHaveAttribute('aria-pressed', 'false');
+        await expect(toggle(page)).not.toHaveAttribute('aria-pressed');
         const box = await toggle(page).boundingBox();
         expect(box!.height).toBeGreaterThanOrEqual(44);
         expect(box!.width).toBeGreaterThanOrEqual(44);
 
         await toggle(page).click();
         await expect(toggle(page)).toHaveText(t.timeline.collapse);
-        await expect(toggle(page)).toHaveAttribute('aria-pressed', 'true');
+        await expect(toggle(page)).not.toHaveAttribute('aria-pressed');
         expect(await states(page)).toEqual(['true', 'true', 'true', 'true']);
         await expect.poll(async () => (await panelHeights(page)).every((h) => h > 40)).toBe(true);
         expect(await overflowX(page)).toBeLessThanOrEqual(0);
@@ -72,6 +72,18 @@ test.describe('timeline expand all', () => {
     });
     expect(ring).not.toBe('none');
   });
+
+  for (const width of widths) {
+    test(`at ${width}px the spine fill sits on the grey track (same x)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/en/');
+      const fill = page.locator('#experience [data-spine]');
+      const track = fill.locator('xpath=..');
+      const [f, t] = [await fill.boundingBox(), await track.boundingBox()];
+      expect(Math.abs(f!.x - t!.x)).toBeLessThanOrEqual(1);
+      expect(Math.abs(f!.width - t!.width)).toBeLessThanOrEqual(1);
+    });
+  }
 
   test('keyboard: the toggle comes before the first role in the tab order', async ({ page }) => {
     await page.goto('/en/');

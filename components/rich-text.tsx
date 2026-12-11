@@ -12,7 +12,7 @@ export function RichText({ nodes }: { nodes: readonly RichNode[] }) {
           <span
             key={index}
             data-pill
-            className="mx-4 inline-flex rounded-tags bg-accent-wash px-8 text-label font-semibold text-accent-text"
+            className="inline-flex rounded-tags bg-accent-wash px-8 text-label font-semibold text-accent-text"
           >
             {node.text}
           </span>

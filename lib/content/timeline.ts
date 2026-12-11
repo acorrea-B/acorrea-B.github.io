@@ -1,7 +1,7 @@
 import type { Dictionary } from '@/lib/i18n';
 
 import { content, type Tone } from './index';
-import { parseRich, type RichNode } from './rich';
+import { parseRich, RichTextError, type RichNode } from './rich';
 
 /** Everything the timeline renders for one role, resolved for one locale (serializable). */
 export interface TimelineItemView {
@@ -22,8 +22,19 @@ export interface TimelineItemView {
 }
 
 /** Reads `<prefix>1..<count>` keys of a dictionary node in order. */
-function numbered(node: Record<string, string>, prefix: 'a' | 'st', count: number): string[] {
-  return Array.from({ length: count }, (_, index) => node[`${prefix}${index + 1}`] as string);
+function numbered(
+  node: Record<string, string | undefined>,
+  id: number,
+  prefix: 'a' | 'st',
+  count: number,
+): string[] {
+  return Array.from({ length: count }, (_, index) => {
+    const value = node[`${prefix}${index + 1}`];
+    if (value === undefined) {
+      throw new RichTextError(`missing dictionary key timeline.${id}.${prefix}${index + 1}`);
+    }
+    return value;
+  });
 }
 
 /**
@@ -34,7 +45,7 @@ function numbered(node: Record<string, string>, prefix: 'a' | 'st', count: numbe
 export function timelineItems(dictionary: Dictionary): readonly TimelineItemView[] {
   return content.timeline.map((entry) => {
     const text = dictionary.timeline[entry.id];
-    const node = text as unknown as Record<string, string>;
+    const node: Record<string, string | undefined> = text;
     return {
       id: entry.id,
       tone: entry.tone,
@@ -43,8 +54,8 @@ export function timelineItems(dictionary: Dictionary): readonly TimelineItemView
       when: text.when,
       duration: text.dur,
       summary: text.s,
-      stats: numbered(node, 'st', entry.stats),
-      achievements: numbered(node, 'a', entry.achievements).map(parseRich),
+      stats: numbered(node, entry.id, 'st', entry.stats),
+      achievements: numbered(node, entry.id, 'a', entry.achievements).map(parseRich),
       tech: entry.tech,
     };
   });
