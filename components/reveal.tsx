@@ -3,13 +3,13 @@
 import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
 
 /**
- * Hidden only when the page is scripted (`js` class from the head script), motion is allowed and
- * the element has not entered yet; `entered` plays the card-in animation with a capped stagger.
- * Without JavaScript, or under prefers-reduced-motion, nothing is hidden and nothing animates.
- * Only opacity and transform change, so the layout never shifts.
+ * Hidden only when the page is scripted (`js` class from the head script) and the element has not
+ * entered yet; entering plays card-in (opacity and a rise) with a capped stagger. Under
+ * prefers-reduced-motion it plays fade-in instead: opacity only, 160ms, no delay, no transform.
+ * Without JavaScript nothing is hidden. The layout never shifts.
  */
 const motionClasses =
-  'motion-safe:in-[.js]:data-[reveal=out]:opacity-0 motion-safe:data-[reveal=in]:animate-card-in motion-safe:[animation-delay:calc(var(--stagger-step)*min(var(--i),var(--stagger-max)))]';
+  'in-[.js]:data-[reveal=out]:opacity-0 data-[reveal=in]:animate-card-in motion-reduce:data-[reveal=in]:animate-fade-in [animation-delay:calc(var(--stagger-step)*min(var(--i),var(--stagger-max)))]';
 
 type RevealProps = {
   children: ReactNode;

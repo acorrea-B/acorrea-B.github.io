@@ -32,40 +32,76 @@ const revealed = (page: Page) =>
     }),
   );
 
+/** The wrapper of the placeholder's last item, which sits below the fold in a 300px viewport. */
+function lastItem(page: Page, linkName: string) {
+  const link = page.getByRole('link', { name: linkName });
+  return { link, wrapper: page.locator('[data-reveal]').filter({ has: link }) };
+}
+
+const opacityOf = (wrapper: ReturnType<typeof lastItem>['wrapper']) =>
+  wrapper.evaluate((el) => getComputedStyle(el).opacity);
+
+const pages = [
+  ['en', 'View the current portfolio'],
+  ['es', 'Ver el portafolio actual'],
+] as const;
+
 test.describe('reveal motion', () => {
-  test('content below the fold stays hidden until scrolled into view, then enters once', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 375, height: 300 });
-    await page.goto('/en/');
-    const link = page.getByRole('link', { name: 'View the current portfolio' });
-    const wrapper = page.locator('[data-reveal]').filter({ has: link });
+  for (const [lang, linkName] of pages) {
+    test(`${lang}: content below the fold stays hidden until scrolled into view, then enters once`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 375, height: 300 });
+      await page.goto(`/${lang}/`);
+      const { link, wrapper } = lastItem(page, linkName);
 
-    await expect(wrapper).toHaveAttribute('data-reveal', 'out');
-    expect(await wrapper.evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
+      await expect(wrapper).toHaveAttribute('data-reveal', 'out');
+      expect(await opacityOf(wrapper)).toBe('0');
 
-    await link.scrollIntoViewIfNeeded();
-    await expect(wrapper).toHaveAttribute('data-reveal', 'in');
-    await expect.poll(() => wrapper.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+      await link.scrollIntoViewIfNeeded();
+      await expect(wrapper).toHaveAttribute('data-reveal', 'in');
+      await expect.poll(() => opacityOf(wrapper)).toBe('1');
+      expect(await wrapper.evaluate((el) => getComputedStyle(el).animationName)).toBe('card-in');
 
-    // Once: scrolling away does not hide it again.
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(wrapper).toHaveAttribute('data-reveal', 'in');
-  });
+      // Once: scrolling away does not hide it again.
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(wrapper).toHaveAttribute('data-reveal', 'in');
+      expect(await opacityOf(wrapper)).toBe('1');
+    });
+  }
 
-  test('reduced motion: everything is visible with no transform and no animation', async ({
+  test('reduced motion: a 160ms opacity-only fade on scroll, never a transform', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 375, height: 300 });
     await page.goto('/en/');
-    const items = await revealed(page);
-    expect(items.length).toBeGreaterThan(0);
-    for (const item of items) {
-      expect(item.opacity).toBe('1');
-      expect(item.transform).toBe('none');
-      expect(item.animationName).toBe('none');
-    }
+    const { link, wrapper } = lastItem(page, pages[0][1]);
+
+    await expect(wrapper).toHaveAttribute('data-reveal', 'out');
+    await link.scrollIntoViewIfNeeded();
+    await expect(wrapper).toHaveAttribute('data-reveal', 'in');
+    await expect
+      .poll(() =>
+        wrapper.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return {
+            opacity: style.opacity,
+            transform: style.transform,
+            animationName: style.animationName,
+            duration: style.animationDuration,
+          };
+        }),
+      )
+      .toEqual({ opacity: '1', transform: 'none', animationName: 'fade-in', duration: '0.16s' });
+
+    // Every revealed element ends visible with no transform.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect
+      .poll(async () =>
+        (await revealed(page)).every((i) => i.opacity === '1' && i.transform === 'none'),
+      )
+      .toBe(true);
   });
 
   test.describe('without JavaScript', () => {
@@ -90,9 +126,13 @@ test.describe('reveal motion', () => {
       await page.goto('/en/');
       await page.waitForLoadState('load');
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      await page.waitForTimeout(800);
+      // Wait for the state, not for time: every item has entered and finished fading in.
+      await expect
+        .poll(async () =>
+          (await revealed(page)).every((i) => i.state === 'in' && i.opacity === '1'),
+        )
+        .toBe(true);
       await page.evaluate(() => window.scrollTo(0, 0));
-      await page.waitForTimeout(300);
       expect(await layoutShift(page)).toBe(0);
     });
   }

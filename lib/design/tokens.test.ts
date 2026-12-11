@@ -117,6 +117,16 @@ describe('design tokens in app/globals.css', () => {
     }
   });
 
+  it('has an opacity-only fade for reduced motion and keeps docs out of the class scan', () => {
+    expect(css).toContain(
+      '--animate-fade-in: fade-in var(--duration-short) var(--ease-standard) both;',
+    );
+    const body = css.match(/@keyframes fade-in\s*\{([\s\S]*?\})\s*\}/)?.[1] ?? '';
+    expect(body).not.toContain('transform');
+    expect(body).toContain('opacity');
+    expect(css).toContain('@source not "../docs";');
+  });
+
   it('has no hand-written .link class: links are utilities', () => {
     expect(css).not.toMatch(/\.link\b/);
   });

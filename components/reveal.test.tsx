@@ -86,8 +86,9 @@ describe('Reveal', () => {
     expect(node().tagName).toBe('LI');
     expect(node().style.getPropertyValue('--i')).toBe('3');
     expect(node().className).toContain('extra');
-    // The hidden state is gated on the js class and on motion being allowed.
-    expect(node().className).toContain('motion-safe:in-[.js]:data-[reveal=out]:opacity-0');
+    // The hidden state is gated on the js class; reduced motion swaps in the opacity-only fade.
+    expect(node().className).toContain('in-[.js]:data-[reveal=out]:opacity-0');
+    expect(node().className).toContain('motion-reduce:data-[reveal=in]:animate-fade-in');
   });
 
   it('disconnects the observer on unmount', () => {

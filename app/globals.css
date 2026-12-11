@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* docs/ holds design notes, not UI: keep it out of the class scan. */
+@source not "../docs";
+
 /*
  * Design tokens (approved prototype, spec/tokens.css rev 1). Palettes are HSL and every hue
  * derives from --brand-h (Ink Blue, 215). Neutrals sit at 10% saturation with the operator's
@@ -154,7 +157,16 @@
      the hero travels twice as far. Consumers add the stagger delay and gate on motion-safe. */
   --animate-card-in: card-in var(--duration-base) var(--ease-emphasized) both;
   --animate-hero-rise: hero-rise var(--duration-long) var(--ease-emphasized) both;
+  --animate-fade-in: fade-in var(--duration-short) var(--ease-standard) both;
 
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
   @keyframes card-in {
     from {
       opacity: 0;

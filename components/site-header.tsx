@@ -42,7 +42,7 @@ export function SiteHeader({ lang }: { lang: Locale }) {
         <div className="flex flex-wrap items-center gap-x-8 gap-y-8">
           <nav aria-label={t.nav.label} className="flex flex-wrap items-center gap-4">
             {sections.map(({ id, icon }) => (
-              <a key={id} href={`/${lang}/#${id}`} className={navLink}>
+              <a key={id} href={`/${lang}/#${id}`} title={t.nav[id]} className={navLink}>
                 <Icon name={icon} />
                 <span className="max-md:sr-only">{t.nav[id]}</span>
               </a>

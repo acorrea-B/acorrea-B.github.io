@@ -47,10 +47,17 @@ const changeEvent = 'schemechange';
 
 /** useSyncExternalStore subscription: this tab's changes and other tabs' storage events. */
 export function subscribeScheme(onChange: () => void): () => void {
-  window.addEventListener('storage', onChange);
+  /** Another tab changed the choice: mirror it on <html> (no attribute for system), then notify. */
+  const onStorage = () => {
+    const scheme = readScheme(safeStorage());
+    if (scheme === 'system') document.documentElement.removeAttribute('data-scheme');
+    else document.documentElement.dataset.scheme = scheme;
+    onChange();
+  };
+  window.addEventListener('storage', onStorage);
   window.addEventListener(changeEvent, onChange);
   return () => {
-    window.removeEventListener('storage', onChange);
+    window.removeEventListener('storage', onStorage);
     window.removeEventListener(changeEvent, onChange);
   };
 }

@@ -241,5 +241,13 @@ describe('SchemeToggle', () => {
       window.dispatchEvent(new StorageEvent('storage', { key: schemeKey, newValue: 'dark' }));
     });
     expect(radios().map((r) => r.checked)).toEqual([false, false, true]);
+    expect(document.documentElement.dataset.scheme).toBe('dark');
+
+    act(() => {
+      localStorage.removeItem(schemeKey);
+      window.dispatchEvent(new StorageEvent('storage', { key: schemeKey, newValue: null }));
+    });
+    expect(radios().map((r) => r.checked)).toEqual([true, false, false]);
+    expect(document.documentElement.hasAttribute('data-scheme')).toBe(false);
   });
 });

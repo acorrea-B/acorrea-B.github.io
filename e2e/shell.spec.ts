@@ -182,7 +182,20 @@ test.describe('layout shell', () => {
         expect(overflow).toBeLessThanOrEqual(0);
 
         await expect(page.getByRole('radio', { name: schemeNames[lang][0] })).toBeAttached();
-        await page.screenshot({ path: `test-results/screenshots/shell-${width}-${lang}.png` });
+        // Settle first: every reveal item inside the viewport has entered and finished fading in.
+        await expect
+          .poll(() =>
+            page.evaluate(() =>
+              [...document.querySelectorAll<HTMLElement>('[data-reveal]')]
+                .filter((el) => el.getBoundingClientRect().top < window.innerHeight * 0.9)
+                .every((el) => el.dataset.reveal === 'in' && getComputedStyle(el).opacity === '1'),
+            ),
+          )
+          .toBe(true);
+        await page.screenshot({
+          path: `test-results/screenshots/shell-${width}-${lang}.png`,
+          animations: 'disabled',
+        });
       });
     }
   }
