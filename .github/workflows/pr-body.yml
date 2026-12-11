@@ -8,9 +8,8 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 
-permissions:
-  contents: read
-  pull-requests: write
+# Deny by default; the single job declares what it needs.
+permissions: {}
 
 concurrency:
   group: pr-body-${{ github.event.pull_request.number }}
@@ -27,12 +26,15 @@ jobs:
     # the failure stays visible on the run.
     continue-on-error: true
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
     env:
       # CUSTOMIZE (1/2): the gates this project's ci.yml really runs.
       PR_GATES: "Lint, typecheck, format check, unit tests with the coverage gate, the static build and the Playwright e2e suite green on the chain tip before opening."
     steps:
       - name: Checkout full history
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
 
