@@ -1,4 +1,8 @@
-# portfolio-content-data@1.1.0
+# portfolio-content-data@1.2.0
+
+Changes in 1.2.0 (minor, no data shape change; settles contract-validation findings OUT-3 and OUT-6): section 4 and test 7
+allow `dangerouslySetInnerHTML` in exactly two files; test 6 is scoped per tree and declares the Next flight payload
+tolerated; the built-HTML email check covers visible text and hrefs only.
 
 Typed shape of the non-translatable content module (`lib/content`) plus the dictionary namespaces
 (`lib/i18n/{en,es}.json`). Rule of the split: anything a person reads is in the dictionary (both locales); anything that
@@ -109,8 +113,10 @@ no `[[`, a marker is nested (`[[a [[b]] c]]`) or a marker is empty (`[[]]`). Aft
 `pill` node contains `[[` or `]]`. The same key in `en` and `es` has the same number of pills.
 
 `dangerouslySetInnerHTML` is banned in the rich-text renderer and in every component that renders dictionary values.
-The only allowed use in the whole repository is the JSON-LD component (`JsonLd`, see seo-structured-data), which
-inlines the escaped serialization of a script. There is never HTML in a dictionary value.
+The only allowed uses in the whole repository are exactly two files: (1) `components/json-ld.tsx` (`JsonLd`, see
+seo-structured-data), which inlines the output of `escapeJsonLd`; and (2) `app/[lang]/layout.tsx`, for the constant
+pre-paint scheme script (`schemeInitScript` from `lib/scheme.ts`), which has no interpolation except the constant storage
+key. Nothing else. There is never HTML in a dictionary value.
 
 ## 5. Conformance tests (the implementer adds them; they run in the project's Podman `make test`)
 
@@ -119,8 +125,8 @@ inlines the escaped serialization of a script. There is never HTML in a dictiona
 3. Tone: every `tone` is one of the four tokens; the entries use accent, evidence, review, success in that order.
 4. No "Alex": `/\bAlex\b/i` matches nothing in the dictionaries, `lib/content` or the built HTML; `hero.name` equals "Janier Alejandro Banguera Correa" in both locales.
 5. No phone: no data or dictionary key named `phone|tel|telephone|mobile|whatsapp`, and no value in `lib/content`, the dictionaries or the built HTML matches `/\+\d[\d\s().-]{7,}\d|\(\d{2,4}\)[\s.-]?\d{3,4}[\s.-]?\d{3,4}|\b3\d{2}[\s.-]?\d{3}[\s.-]?\d{4}\b|\b\d{3}[\s.-]\d{3}[\s.-]\d{4}\b|\b\d{10,}\b|\btel:/i` (international, parenthesised, Colombian mobile `3xx xxx xxxx`, US-style, long digit runs, `tel:`). Verified in Podman `node:24.22.3-bookworm-slim` against every en and es value of copy.json: zero hits; it flags `+57 300 123 4567`, `(602) 555-1234`, `300 123 4567`, `3001234567`, `tel:+573001234567`.
-6. Email only in the data module: scanning the source tree `lib/`, `app/`, `e2e/` and the built `out/` (excluding `docs/contracts/`), the literal `aljyque95@gmail.com` occurs in exactly one source file (`lib/content/*`) and never in `lib/i18n/*`, `app/**`, e2e fixtures or the JSON-LD; tests import `content.contact.email` instead of retyping it. The built HTML carries it only through the contact link.
-7. Rich text: for the rich-text values only (`about.body` and `timeline.<id>.a<k>`) the parser contract holds: every `[[` has a matching `]]`, none nested, none empty, pill counts equal across locales, `parseRich` throws `RichTextError` on each invalid case and no node contains `[[` or `]]` after parsing; and no rich-text value contains `<` or `>`. Other values may contain `<` (for example `timeline.2.st3` = "2M+ pushes < 5 min") and are rendered only as text nodes. `dangerouslySetInnerHTML` appears in no file except the `JsonLd` component.
+6. Email only in the data module, by scope. (a) Source trees `lib/`, `app/` and `components/` (and `e2e/`), excluding `docs/contracts/`: the literal `aljyque95@gmail.com` occurs in exactly one source file, `lib/content/index.ts`, and never in `lib/i18n/*`, `app/**`, e2e fixtures or the JSON-LD; tests import `content.contact.email` instead of retyping it. (b) `public/` files: the email appears only inside `mailto:` hrefs and no phone pattern of test 5 matches. The legacy root page is replaced by a language redirect in a later PR (E1); after it, `public/` carries no email at all and this clause tightens to zero occurrences. (c) Built HTML (`out/**/*.html`): the email appears only in visible text and `href` attributes of the contact link. The Next flight/RSC payload (inline `<script>` in the built HTML and `out/**/*.txt`) repeats the `mailto` prop and is tolerated. No `application/ld+json` block and no `<meta>` element carries the email or any phone; the phone check of test 5 has no tolerated location.
+7. Rich text: for the rich-text values only (`about.body` and `timeline.<id>.a<k>`) the parser contract holds: every `[[` has a matching `]]`, none nested, none empty, pill counts equal across locales, `parseRich` throws `RichTextError` on each invalid case and no node contains `[[` or `]]` after parsing; and no rich-text value contains `<` or `>`. Other values may contain `<` (for example `timeline.2.st3` = "2M+ pushes < 5 min") and are rendered only as text nodes. `dangerouslySetInnerHTML` appears in no file except `components/json-ld.tsx` and `app/[lang]/layout.tsx` (the latter only for `schemeInitScript`, with no interpolation except the constant storage key).
 8. Links: project 1 url is `https://profile.acorrea-b.com/`; `contact.links` is the 3-tuple linkedin, github, himalayas with the three URLs above, all `https:`; when `cv` is not null, `cv.href` matches `/^\/[\w\-./]+\.pdf$/` and the file exists under `public/`; `cv === null` implies no CV anchor in the built HTML.
 9. Terms: every `{ term }` chip resolves to a non-empty `stack.terms.<term>` in both locales and the Spanish value differs from the English one except for `aiHarnessEngineering` and `webhooks`.
 10. Footer: `footer.copy` contains `{year}` exactly once in both locales; the built HTML shows the build year and no hard-coded `2026` in the source.
