@@ -46,7 +46,31 @@ const pages = [
   ['es', 'Ver el portafolio actual'],
 ] as const;
 
+/** Computed animation-delay of every revealed item, in milliseconds, in document order. */
+const delaysMs = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll('[data-reveal]')].map((el) => {
+      const value = getComputedStyle(el).animationDelay;
+      return Math.round(value.endsWith('ms') ? parseFloat(value) : parseFloat(value) * 1000);
+    }),
+  );
+
 test.describe('reveal motion', () => {
+  test('the stagger applies per index: 0, 50, 100 and 150ms', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/en/');
+    await expect(page.locator('[data-reveal="in"]')).toHaveCount(4);
+    expect(await delaysMs(page)).toEqual([0, 50, 100, 150]);
+  });
+
+  test('reduced motion: every delay is 0', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/en/');
+    await expect(page.locator('[data-reveal="in"]')).toHaveCount(4);
+    expect(await delaysMs(page)).toEqual([0, 0, 0, 0]);
+  });
+
   for (const [lang, linkName] of pages) {
     test(`${lang}: content below the fold stays hidden until scrolled into view, then enters once`, async ({
       page,

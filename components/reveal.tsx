@@ -9,7 +9,14 @@ import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode
  * Without JavaScript nothing is hidden. The layout never shifts.
  */
 const motionClasses =
-  'in-[.js]:data-[reveal=out]:opacity-0 data-[reveal=in]:animate-card-in motion-reduce:data-[reveal=in]:animate-fade-in [animation-delay:calc(var(--stagger-step)*min(var(--i),var(--stagger-max)))]';
+  'in-[.js]:data-[reveal=out]:opacity-0 data-[reveal=in]:animate-card-in motion-reduce:data-[reveal=in]:animate-fade-in';
+
+/**
+ * Stagger delay, set inline so it always follows the `animation` shorthand of the utilities above
+ * (a class would sort before it and be reset). Under reduced motion --stagger-step is 0ms, so
+ * the delay is 0 there too.
+ */
+const staggerDelay = 'calc(var(--stagger-step) * min(var(--i), var(--stagger-max)))';
 
 type RevealProps = {
   children: ReactNode;
@@ -52,7 +59,7 @@ export function Reveal({ children, as: Tag = 'div', index = 0, className = '' }:
     <Tag
       ref={ref}
       data-reveal="out"
-      style={{ '--i': index } as CSSProperties}
+      style={{ '--i': index, animationDelay: staggerDelay } as CSSProperties}
       className={`${motionClasses} ${className}`.trim()}
     >
       {children}
