@@ -100,6 +100,73 @@ describe('Timeline behaviour', () => {
   });
 });
 
+describe('Timeline expand all', () => {
+  let container: HTMLDivElement;
+  let root: Root;
+  const labels = { expand: 'Expand all', collapse: 'Collapse all' };
+
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.append(container);
+    root = createRoot(container);
+    act(() =>
+      root.render(
+        <Timeline
+          items={timelineItems(getDictionary('en'))}
+          labels={labels}
+          heading={<h3>Where I have worked</h3>}
+        />,
+      ),
+    );
+  });
+  afterEach(() => {
+    act(() => root.unmount());
+    container.remove();
+  });
+
+  const toggle = () => container.querySelector<HTMLButtonElement>('button[data-tl-toggle]')!;
+  const roles = () => [...container.querySelectorAll<HTMLButtonElement>('button[aria-expanded]')];
+  const states = () => roles().map((b) => b.getAttribute('aria-expanded'));
+
+  it('renders a labelled toggle next to the heading, not pressed at first', () => {
+    expect(toggle().textContent).toBe('Expand all');
+    expect(toggle().getAttribute('aria-pressed')).toBe('false');
+    expect(toggle().hasAttribute('aria-expanded')).toBe(false);
+    expect(container.querySelector('h3')?.textContent).toBe('Where I have worked');
+  });
+
+  it('opens every role, then collapses every role', () => {
+    act(() => toggle().click());
+    expect(states()).toEqual(['true', 'true', 'true', 'true']);
+    expect(toggle().textContent).toBe('Collapse all');
+    expect(toggle().getAttribute('aria-pressed')).toBe('true');
+    act(() => toggle().click());
+    expect(states()).toEqual(['false', 'false', 'false', 'false']);
+    expect(toggle().textContent).toBe('Expand all');
+  });
+
+  it('lets a role be closed on its own while all are open, and reopened', () => {
+    act(() => toggle().click());
+    act(() => roles()[1]!.click());
+    expect(states()).toEqual(['true', 'false', 'true', 'true']);
+    act(() => roles()[1]!.click());
+    expect(states()).toEqual(['true', 'true', 'true', 'true']);
+  });
+
+  it('goes back to one open role at a time after Collapse all', () => {
+    act(() => toggle().click());
+    act(() => toggle().click());
+    act(() => roles()[2]!.click());
+    act(() => roles()[3]!.click());
+    expect(states()).toEqual(['false', 'false', 'false', 'true']);
+  });
+
+  it('keeps the toggle in the tab order and operable from the keyboard', () => {
+    expect(toggle().tabIndex).toBe(0);
+    expect(toggle().type).toBe('button');
+  });
+});
+
 describe('Timeline spine', () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -137,7 +204,8 @@ describe('Timeline spine', () => {
     // jsdom has no layout: the host box is 0x0 at the top, so the spine is fully drawn there.
     expect(spine.style.getPropertyValue('--p')).toBe('1.000');
 
-    const host = container.firstElementChild as HTMLElement;
+    // spine -> track -> host (the element whose box drives the progress)
+    const host = spine.parentElement!.parentElement!;
     host.getBoundingClientRect = () => ({ top: 10_000, height: 100 }) as DOMRect;
     act(() => {
       window.dispatchEvent(new Event('scroll'));

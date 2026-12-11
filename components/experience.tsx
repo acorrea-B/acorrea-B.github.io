@@ -60,15 +60,18 @@ export function Experience({ lang }: { lang: Locale }) {
       </ul>
 
       <div className="mt-48 max-w-[900px]">
-        <div className="flex flex-wrap items-center justify-between gap-16 pb-16">
-          <h3 className="flex items-center gap-8 text-title-sm font-semibold">
-            <span className="text-accent-text">
-              <Icon name="building-2" size={20} />
-            </span>
-            <span>{t.timeline.title}</span>
-          </h3>
-        </div>
-        <Timeline items={timelineItems(t)} />
+        <Timeline
+          items={timelineItems(t)}
+          labels={{ expand: t.timeline.expand, collapse: t.timeline.collapse }}
+          heading={
+            <h3 className="flex items-center gap-8 text-title-sm font-semibold">
+              <span className="text-accent-text">
+                <Icon name="building-2" size={20} />
+              </span>
+              <span>{t.timeline.title}</span>
+            </h3>
+          }
+        />
       </div>
     </section>
   );

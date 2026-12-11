@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 import type { Tone } from '@/lib/content';
 import type { TimelineItemView } from '@/lib/content/timeline';
@@ -8,7 +8,7 @@ import type { TimelineItemView } from '@/lib/content/timeline';
 import { Icon } from './icon';
 import { Reveal } from './reveal';
 import { RichText } from './rich-text';
-import { focusRing } from './styles';
+import { buttonGhost, focusRing } from './styles';
 
 /** Colour classes per tone, written out in full so the compiler sees every utility. */
 const tones = {
@@ -40,13 +40,26 @@ const spineClasses =
 
 /**
  * Interactive work timeline. One role is open at a time: activating a role (click, tap, Enter or
- * Space) opens it and closes the others; activating the open role closes it. Opening never
+ * Space) opens it and closes the others; activating the open role closes it. The Expand all
+ * toggle (aria-pressed) opens every role and lets each be closed on its own; Collapse all closes
+ * every role and returns to one open at a time. Opening never
  * depends on hover or focus, because the collapsing role above would slide the content from
  * under the pointer. Each role header is a real button inside a heading with aria-expanded and
  * aria-controls.
  */
-export function Timeline({ items }: { items: readonly TimelineItemView[] }) {
-  const [openId, setOpenId] = useState<number | null>(items[0]?.id ?? null);
+export function Timeline({
+  items,
+  labels,
+  heading,
+}: {
+  items: readonly TimelineItemView[];
+  /** Text of the expand-all toggle; the toggle is not rendered without it. */
+  labels?: { expand: string; collapse: string };
+  /** Heading shown on the left of the toggle. */
+  heading?: ReactNode;
+}) {
+  const [all, setAll] = useState(false);
+  const [openIds, setOpenIds] = useState<readonly number[]>(items[0] ? [items[0].id] : []);
   const hostRef = useRef<HTMLDivElement>(null);
   const spineRef = useRef<HTMLDivElement>(null);
 
@@ -83,119 +96,152 @@ export function Timeline({ items }: { items: readonly TimelineItemView[] }) {
     };
   }, []);
 
+  /** With Expand all on, a role toggles on its own; otherwise one role is open at a time. */
+  const toggleRole = (id: number) => {
+    const isOpen = openIds.includes(id);
+    if (all) setOpenIds(isOpen ? openIds.filter((x) => x !== id) : [...openIds, id]);
+    else setOpenIds(isOpen ? [] : [id]);
+  };
+  const toggleAll = () => {
+    setOpenIds(all ? [] : items.map((item) => item.id));
+    setAll(!all);
+  };
+
   return (
-    <div ref={hostRef} className="relative">
-      <div
-        aria-hidden="true"
-        className="absolute top-0 bottom-0 left-[21px] w-[3px] rounded-full bg-line"
-      >
-        <div data-spine ref={spineRef} className={`size-full ${spineClasses}`} />
-      </div>
-      <ol className="relative">
-        {items.map((item, index) => {
-          const open = openId === item.id;
-          const tone = tones[item.tone];
-          return (
-            <li key={item.id} data-tl-item>
-              <Reveal index={index} className="relative pb-24 pl-72 max-sm:pl-56">
-                <span
-                  className={`absolute top-0 left-0 inline-flex size-44 items-center justify-center rounded-full ring-4 ring-canvas ${tone.tint}`}
-                >
-                  <Icon name="building-2" size={20} />
-                </span>
-                <div className="rounded-cards border border-line bg-surface">
-                  <h3>
-                    <button
-                      type="button"
-                      id={`tl-b-${item.id}`}
-                      aria-expanded={open}
-                      aria-controls={`tl-p-${item.id}`}
-                      onClick={() => setOpenId(open ? null : item.id)}
-                      className={`group flex w-full items-start justify-between gap-16 rounded-cards p-20 text-left max-sm:p-16 ${focusRing}`}
-                    >
-                      <span className="block min-w-0">
-                        <span className="block">
-                          <span className="font-semibold">{item.role}</span>
-                          <span className="text-ink-muted"> · </span>
-                          <span data-tl-co className={`font-semibold ${tone.text}`}>
-                            {item.company}
-                          </span>
-                        </span>
-                        <span className="mt-4 flex flex-wrap items-center gap-x-12 gap-y-4 text-meta text-ink-muted">
-                          <span data-tl-when>{item.when}</span>
-                          <span
-                            data-tl-duration
-                            className={`inline-flex items-center gap-4 rounded-tags px-8 font-medium ${tone.tint}`}
-                          >
-                            <Icon name="clock" />
-                            <span>{item.duration}</span>
-                          </span>
-                        </span>
-                        <span className="mt-8 flex flex-wrap gap-8">
-                          {item.stats.map((stat) => (
-                            <span
-                              key={stat}
-                              data-tl-stat
-                              className={`inline-flex rounded-tags px-12 py-4 text-label font-semibold ${tone.tint}`}
-                            >
-                              {stat}
-                            </span>
-                          ))}
-                        </span>
-                        <span className={summaryClasses}>{item.summary}</span>
-                      </span>
-                      <span
-                        data-tl-chevron
-                        className="mt-4 inline-flex text-ink-muted transition-transform duration-(--duration-base) group-aria-expanded:rotate-180 motion-reduce:transition-none"
-                      >
-                        <Icon name="chevron-down" size={20} />
-                      </span>
-                    </button>
-                  </h3>
-                  <div
-                    id={`tl-p-${item.id}`}
-                    data-tl-panel
-                    data-open={open}
-                    className={panelClasses}
+    <div>
+      {(heading || labels) && (
+        <div className="flex flex-wrap items-center justify-between gap-16 pb-16">
+          {heading}
+          {labels && (
+            // Inert without JavaScript, where every role is already open: hidden then.
+            <div className="hidden in-[.js]:block">
+              <button
+                type="button"
+                data-tl-toggle
+                aria-pressed={all}
+                onClick={toggleAll}
+                className={buttonGhost}
+              >
+                <Icon name={all ? 'chevrons-down-up' : 'chevrons-up-down'} size={16} />
+                <span>{all ? labels.collapse : labels.expand}</span>
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+      <div ref={hostRef} className="relative">
+        <div
+          aria-hidden="true"
+          className="absolute top-0 bottom-0 left-[21px] w-[3px] rounded-full bg-line"
+        >
+          <div data-spine ref={spineRef} className={`size-full ${spineClasses}`} />
+        </div>
+        <ol className="relative">
+          {items.map((item, index) => {
+            const open = openIds.includes(item.id);
+            const tone = tones[item.tone];
+            return (
+              <li key={item.id} data-tl-item>
+                <Reveal index={index} className="relative pb-24 pl-72 max-sm:pl-56">
+                  <span
+                    className={`absolute top-0 left-0 inline-flex size-44 items-center justify-center rounded-full ring-4 ring-canvas ${tone.tint}`}
                   >
-                    <div className="overflow-hidden">
-                      <div className="px-20 pb-20 max-sm:px-16 max-sm:pb-16">
-                        <ul
-                          data-tl-achievements
-                          className="flex flex-col gap-8 border-t border-line pt-16"
-                        >
-                          {item.achievements.map((nodes, k) => (
-                            <li key={k} className="flex items-start gap-8 text-body-md">
-                              <span
-                                className={`mt-4 inline-flex size-20 shrink-0 items-center justify-center rounded-full ${tone.tint}`}
-                              >
-                                <Icon name="check" />
-                              </span>
-                              <span>
-                                <RichText nodes={nodes} />
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                        <ul data-tl-tech className="mt-16 flex flex-wrap gap-8">
-                          {item.tech.map((chip) => (
-                            <li
-                              key={chip}
-                              className={`rounded-tags px-12 py-4 text-meta font-medium ${tone.tint}`}
+                    <Icon name="building-2" size={20} />
+                  </span>
+                  <div className="rounded-cards border border-line bg-surface">
+                    <h3>
+                      <button
+                        type="button"
+                        id={`tl-b-${item.id}`}
+                        aria-expanded={open}
+                        aria-controls={`tl-p-${item.id}`}
+                        onClick={() => toggleRole(item.id)}
+                        className={`group flex w-full items-start justify-between gap-16 rounded-cards p-20 text-left max-sm:p-16 ${focusRing}`}
+                      >
+                        <span className="block min-w-0">
+                          <span className="block">
+                            <span className="font-semibold">{item.role}</span>
+                            <span className="text-ink-muted"> · </span>
+                            <span data-tl-co className={`font-semibold ${tone.text}`}>
+                              {item.company}
+                            </span>
+                          </span>
+                          <span className="mt-4 flex flex-wrap items-center gap-x-12 gap-y-4 text-meta text-ink-muted">
+                            <span data-tl-when>{item.when}</span>
+                            <span
+                              data-tl-duration
+                              className={`inline-flex items-center gap-4 rounded-tags px-8 font-medium ${tone.tint}`}
                             >
-                              {chip}
-                            </li>
-                          ))}
-                        </ul>
+                              <Icon name="clock" />
+                              <span>{item.duration}</span>
+                            </span>
+                          </span>
+                          <span className="mt-8 flex flex-wrap gap-8">
+                            {item.stats.map((stat) => (
+                              <span
+                                key={stat}
+                                data-tl-stat
+                                className={`inline-flex rounded-tags px-12 py-4 text-label font-semibold ${tone.tint}`}
+                              >
+                                {stat}
+                              </span>
+                            ))}
+                          </span>
+                          <span className={summaryClasses}>{item.summary}</span>
+                        </span>
+                        <span
+                          data-tl-chevron
+                          className="mt-4 inline-flex text-ink-muted transition-transform duration-(--duration-base) group-aria-expanded:rotate-180 motion-reduce:transition-none"
+                        >
+                          <Icon name="chevron-down" size={20} />
+                        </span>
+                      </button>
+                    </h3>
+                    <div
+                      id={`tl-p-${item.id}`}
+                      data-tl-panel
+                      data-open={open}
+                      className={panelClasses}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-20 pb-20 max-sm:px-16 max-sm:pb-16">
+                          <ul
+                            data-tl-achievements
+                            className="flex flex-col gap-8 border-t border-line pt-16"
+                          >
+                            {item.achievements.map((nodes, k) => (
+                              <li key={k} className="flex items-start gap-8 text-body-md">
+                                <span
+                                  className={`mt-4 inline-flex size-20 shrink-0 items-center justify-center rounded-full ${tone.tint}`}
+                                >
+                                  <Icon name="check" />
+                                </span>
+                                <span>
+                                  <RichText nodes={nodes} />
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                          <ul data-tl-tech className="mt-16 flex flex-wrap gap-8">
+                            {item.tech.map((chip) => (
+                              <li
+                                key={chip}
+                                className={`rounded-tags px-12 py-4 text-meta font-medium ${tone.tint}`}
+                              >
+                                {chip}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </Reveal>
-            </li>
-          );
-        })}
-      </ol>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </div>
   );
 }

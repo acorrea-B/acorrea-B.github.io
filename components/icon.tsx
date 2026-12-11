@@ -80,6 +80,8 @@ const icons = {
       <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
     </>
   ),
+  'chevrons-up-down': <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />,
+  'chevrons-down-up': <path d="m7 20 5-5 5 5M7 4l5 5 5-5" />,
   clock: (
     <>
       <circle cx="12" cy="12" r="10" />
