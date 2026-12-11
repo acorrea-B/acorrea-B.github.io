@@ -212,10 +212,13 @@ export function Timeline({
                         <div className="px-20 pb-20 max-sm:px-16 max-sm:pb-16">
                           <ul
                             data-tl-achievements
-                            className="flex flex-col gap-8 border-t border-line pt-16"
+                            className="border-t border-line pt-16 lg:columns-2 lg:gap-x-32"
                           >
                             {item.achievements.map((nodes, k) => (
-                              <li key={k} className="flex items-start gap-8 text-body-md">
+                              <li
+                                key={k}
+                                className="mb-8 flex break-inside-avoid items-start gap-8 text-body-md last:mb-0"
+                              >
                                 <span
                                   className={`mt-4 inline-flex size-20 shrink-0 items-center justify-center rounded-full ${tone.tint}`}
                                 >
