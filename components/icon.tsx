@@ -80,6 +80,20 @@ const icons = {
       <path d="M10 6h4M10 10h4M10 14h4M10 18h4" />
     </>
   ),
+  'external-link': (
+    <>
+      <path d="M15 3h6v6" />
+      <path d="M10 14 21 3" />
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
+  'list-plus': <path d="M11 12H3M16 6H3M16 18H3M18 9v6M21 12h-6" />,
   'chevrons-up-down': <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />,
   'chevrons-down-up': <path d="m7 20 5-5 5 5M7 4l5 5 5-5" />,
   clock: (
