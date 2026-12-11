@@ -41,7 +41,7 @@ for (const [path, lang] of [
 
 test('the Spanish home is actually translated', async ({ page }) => {
   await visit(page, '/es/');
-  await expect(page.getByText('El nuevo portafolio viene en camino.')).toBeVisible();
+  await expect(page.getByText('Disponible para roles remotos')).toBeVisible();
 });
 
 for (const path of ['/', '/en/', '/es/']) {

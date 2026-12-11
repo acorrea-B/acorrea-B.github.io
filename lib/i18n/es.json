@@ -15,6 +15,7 @@
     "projects": "Proyectos",
     "stack": "Stack",
     "education": "Formación",
+    "about": "Sobre mí",
     "contact": "Contacto"
   },
   "scheme": {
@@ -24,14 +25,9 @@
     "dark": "Oscuro"
   },
   "footer": {
-    "copy": "© 2026 Janier Alejandro Banguera Correa",
-    "domain": "acorrea-b.com"
-  },
-  "home": {
-    "eyebrow": "Ingeniero Backend y Cloud",
-    "title": "Janier Alejandro Banguera Correa",
-    "status": "El nuevo portafolio viene en camino.",
-    "legacyLink": "Ver el portafolio actual"
+    "copy": "© {year} Janier Alejandro Banguera Correa",
+    "domain": "acorrea-b.com",
+    "top": "Volver arriba"
   },
   "language": {
     "label": "Idioma",
@@ -41,5 +37,191 @@
       "en": "EN",
       "es": "ES"
     }
+  },
+  "hero": {
+    "name": "Janier Alejandro Banguera Correa",
+    "role": "Ingeniero Backend Senior — Python y AWS Serverless · Pagos y Fintech · AI Harness Engineering",
+    "location": "Colombia (UTC-5) · Solo remoto",
+    "available": "Disponible para roles remotos",
+    "lead": "Construyo backends de pagos y fintech sobre AWS serverless, y harnesses de IA que mantienen a los agentes LLM gobernados por contratos y verificación.",
+    "stat": {
+      "1": {
+        "v": "7+ años",
+        "l": "en Python y AWS"
+      },
+      "2": {
+        "v": "10M+ usuarios",
+        "l": "en el backend de la app móvil que lideré"
+      },
+      "3": {
+        "v": "−99%",
+        "l": "en costos de infraestructura del backend"
+      }
+    }
+  },
+  "cta": {
+    "contact": "Escríbeme",
+    "projects": "Ver proyectos"
+  },
+  "timeline": {
+    "1": {
+      "role": "Ingeniero Python",
+      "co": "Kiu Systems",
+      "when": "Oct 2025 — presente",
+      "dur": "1 año 2 meses",
+      "s": "Reduje el tiempo de integración de pasarelas de pago de 3 meses a 15 días-persona al convertir el conocimiento técnico y de negocio en skills reutilizables (Neopayment, IATA IFG).",
+      "a1": "Reduje el tiempo de integración de pasarelas de pago de [[3 meses a 15 días-persona]] al convertir el conocimiento técnico y de negocio en skills reutilizables (Neopayment, IATA IFG).",
+      "a2": "Incorporé idempotencia, procesamiento de webhooks, manejo de estados de transacción, reintentos, reversos y conciliación en las integraciones de pago.",
+      "a3": "Lideré la migración del cifrado de tarjetas a AWS KMS: llaves administradas, rotación y acceso auditado, para cumplir PCI DSS.",
+      "a4": "Construí una librería compartida en Python para AWS Secrets Manager que estandarizó cómo se leen los secretos y los sacó de archivos .env y variables de entorno.",
+      "a5": "Moví los archivos estáticos de Django a S3, separando su entrega del servidor de la aplicación y mejorando la latencia y la escalabilidad.",
+      "a6": "Construí y operé servicios de pago en Kubernetes (EKS) bajo los estándares de la plataforma: imágenes Docker optimizadas, logging estructurado, sondas de salud, apagado ordenado y límites de recursos; trabajé con DevOps en despliegues y respuesta a incidentes.",
+      "a7": "Propuse un harness de IA para recuperación de pagos que sigue el estado de los pagos en tiempo real y convierte las transacciones fallidas en oportunidades de recuperación de ventas para aerolíneas.",
+      "st1": "3 meses → 15 días-persona"
+    },
+    "2": {
+      "role": "Ingeniero Python",
+      "co": "OMNI.PRO",
+      "when": "Feb 2023 — Oct 2025",
+      "dur": "2 años 8 meses",
+      "s": "Lideré el rediseño del Order Management System hacia microservicios en AWS (CDK, ECS, API Gateway, PostgreSQL, MongoDB).",
+      "a1": "Lideré el rediseño del Order Management System hacia microservicios en AWS (CDK, ECS, API Gateway, PostgreSQL, MongoDB).",
+      "a2": "Diseñé flujos orientados a eventos con SQS y EventBridge, contratos de mensajes con Protobuf e infraestructura como código con AWS CDK y Terraform.",
+      "a3": "Integré y operé pagos de e-commerce con Adyen: idempotencia, webhooks de notificación, estados de transacción, reversos y conciliación.",
+      "a4": "Reduje los costos de infraestructura del backend en un [[99%]].",
+      "a5": "Lideré el backend de una app móvil con [[10M+ usuarios]] en México.",
+      "a6": "Diseñé un sistema de notificaciones push que llega a [[2M+ usuarios]] en menos de [[5 minutos]].",
+      "a7": "Construí flujos serverless con Lambda, API Gateway y S3: partes del OMS, envío de notificaciones y generación de reportes.",
+      "a8": "Reduje deuda técnica importante, mejorando la mantenibilidad y el rendimiento.",
+      "st1": "−99% costo de infraestructura",
+      "st2": "10M+ usuarios",
+      "st3": "2M+ pushes < 5 min"
+    },
+    "3": {
+      "role": "Ingeniero Python",
+      "co": "Tpaga",
+      "when": "Sep 2021 — Feb 2023",
+      "dur": "1 año 5 meses",
+      "s": "Construí y mantuve el backend de una billetera digital con 2M+ usuarios activos (Python, Ruby).",
+      "a1": "Construí y mantuve el backend de una billetera digital con [[2M+ usuarios activos]] (Python, Ruby).",
+      "a2": "Lideré integraciones con bancos y pasarelas de pago (Mercado Pago).",
+      "a3": "Manejé a diario idempotencia, webhooks de proveedores, reversos y conciliación en las transacciones de la billetera.",
+      "a4": "Trabajé con PostgreSQL y Oracle, probé con RSpec (Ruby) y Pytest, y operé pipelines de CI/CD con Jenkins y GitHub Actions.",
+      "a5": "Reconocido internamente por una entrega constante y por mejoras continuas de infraestructura.",
+      "st1": "2M+ usuarios activos"
+    },
+    "4": {
+      "role": "Ingeniero Python",
+      "co": "Namtrik Development",
+      "when": "Sep 2019 — Sep 2021",
+      "dur": "2 años",
+      "s": "Lideré Rúbrica, el primer sistema de firma digital de la región del Cauca, desde los requisitos hasta producción.",
+      "a1": "Lideré Rúbrica, el primer sistema de firma digital de la región del Cauca, desde los requisitos hasta producción.",
+      "a2": "Diseñé la arquitectura en AWS y construí el backend (Django, Java) y el frontend (Vue.js).",
+      "a3": "Construí servicios serverless en AWS (Lambda, API Gateway, DynamoDB, EC2, QLDB, Cognito, Rekognition) en Python (Django, FastAPI, Flask), con APIs REST y GraphQL, pruebas en Pytest, Unittest y el framework de pruebas de Django, y logging.",
+      "a4": "Construí flujos de reconocimiento facial con Lambda, S3 y Rekognition, y carga y descarga de archivos con URLs prefirmadas de S3, desplegados con AWS SAM.",
+      "a5": "Automaticé los despliegues y lancé a producción.",
+      "st1": "Primera firma digital en el Cauca"
+    },
+    "title": "Dónde he trabajado",
+    "expand": "Expandir todo",
+    "collapse": "Contraer todo"
+  },
+  "projects": {
+    "1": {
+      "t": "AI Harness Engineering: evaluación de perfil y CV",
+      "when": "2025 — hoy",
+      "b": "Un harness en Rust con Ollama que lee CVs, infiere roles objetivo y publica revisiones de perfil verificadas.",
+      "status": "Activo"
+    },
+    "2": {
+      "t": "Factory Harness y DevKnowledge",
+      "when": "2025 — hoy",
+      "b": "Un harness multiagente que gobierna a Claude Code, Codex y Gemini bajo las mismas reglas: 29 roles, 54 skills versionados y un runtime en Go. En uso real en 7 repositorios, con más de 2.000 commits y más de 500 PRs.",
+      "status": "En uso"
+    },
+    "eyebrow": "Proyectos",
+    "title": "Cosas que he construido",
+    "lead": "Una lista corta y curada de lo que he construido y operado.",
+    "selected": {
+      "eyebrow": "Proyectos destacados",
+      "title": "Trabajo que puedes abrir y usar",
+      "all": "Todos los proyectos"
+    },
+    "nolink": "Sin enlace público",
+    "visit": "Visitar",
+    "newtab": "(se abre en una pestaña nueva)",
+    "soon": {
+      "t": "Pronto habrá más",
+      "b": "Aquí aparecerán los nuevos proyectos cuando los publique."
+    }
+  },
+  "experience": {
+    "1": {
+      "t": "Pagos y fintech",
+      "b": "Integraciones con pasarelas y bancos (Adyen, Mercado Pago) con idempotencia, webhooks, reversos y conciliación; cifrado de tarjetas en AWS KMS para PCI DSS."
+    },
+    "2": {
+      "t": "AWS serverless",
+      "b": "Backends en Python sobre Lambda, API Gateway, SQS, EventBridge y DynamoDB, desplegados con SAM, CDK y Terraform."
+    },
+    "3": {
+      "t": "Ingeniería de harnesses de IA",
+      "b": "Agentes LLM gobernados por contratos y verificación determinista; OpenAI, Claude, Gemini y Ollama con salidas validadas por esquema, controles que fallan cerrado y evals."
+    },
+    "eyebrow": "Experiencia",
+    "title": "Lo que hago"
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "title": "Herramientas que uso",
+    "g1": "Backend",
+    "g2": "Nube y datos",
+    "g3": "Calidad y entrega",
+    "g4": "IA",
+    "g5": "Proyectos personales",
+    "languages": {
+      "t": "Idiomas",
+      "b": "Español (nativo), inglés (B1)"
+    },
+    "terms": {
+      "multiAgent": "Multiagente",
+      "idempotency": "Idempotencia",
+      "webhooks": "Webhooks",
+      "reconciliation": "Conciliación",
+      "aiHarnessEngineering": "AI harness engineering",
+      "llmAgents": "Agentes LLM",
+      "llmEvals": "Evals de LLM"
+    }
+  },
+  "education": {
+    "1": {
+      "t": "Ingeniería en Ciencias de la Computación (Bachelor's Degree in Computer Science)",
+      "s": "Institución Universitaria Colegio Mayor del Cauca",
+      "when": "2017–2020"
+    },
+    "2": {
+      "t": "Tecnología en Desarrollo de Software y Aplicaciones Multimedia",
+      "s": "Institución Universitaria Colegio Mayor del Cauca",
+      "when": "2014–2017"
+    },
+    "eyebrow": "Formación",
+    "title": "Dónde estudié"
+  },
+  "about": {
+    "eyebrow": "Sobre mí",
+    "title": "Un poco sobre mí",
+    "body": "Soy ingeniero backend senior con más de 7 años en Python y AWS, especializado en arquitectura serverless, pagos y fintech. También diseño harnesses de IA: agentes LLM gobernados por contratos y verificación determinista, con ensamblado de contexto, salidas validadas por esquema, controles que fallan cerrado y evals."
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos",
+    "lead": "Busco roles remotos. Escríbeme por LinkedIn o mira mi trabajo en GitHub.",
+    "email": "Correo",
+    "cv": "Descargar CV (en inglés)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "himalayas": "Himalayas",
+    "website": "Sitio web"
   }
 }

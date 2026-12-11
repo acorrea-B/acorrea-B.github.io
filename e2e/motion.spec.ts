@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { revealAll } from './helpers';
+
 /** Starts recording layout shifts before any content loads; read them with `layoutShift`. */
 async function recordLayoutShift(page: Page) {
   await page.addInitScript(() => {
@@ -32,43 +34,43 @@ const revealed = (page: Page) =>
     }),
   );
 
-/** The wrapper of the placeholder's last item, which sits below the fold in a 300px viewport. */
-function lastItem(page: Page, linkName: string) {
-  const link = page.getByRole('link', { name: linkName });
-  return { link, wrapper: page.locator('[data-reveal]').filter({ has: link }) };
+/** The hero's last stat card, which sits below the fold in a 300px viewport. */
+function lastItem(page: Page, statValue: string) {
+  const link = page.getByText(statValue, { exact: true });
+  return { link, wrapper: page.locator('[data-hero] [data-reveal]').filter({ has: link }) };
 }
 
 const opacityOf = (wrapper: ReturnType<typeof lastItem>['wrapper']) =>
   wrapper.evaluate((el) => getComputedStyle(el).opacity);
 
 const pages = [
-  ['en', 'View the current portfolio'],
-  ['es', 'Ver el portafolio actual'],
+  ['en', '−99%'],
+  ['es', '−99%'],
 ] as const;
 
-/** Computed animation-delay of every revealed item, in milliseconds, in document order. */
+/** Computed animation-delay of every hero stat reveal, in milliseconds, in document order. */
 const delaysMs = (page: Page) =>
   page.evaluate(() =>
-    [...document.querySelectorAll('[data-reveal]')].map((el) => {
+    [...document.querySelectorAll('[data-hero] [data-reveal]')].map((el) => {
       const value = getComputedStyle(el).animationDelay;
       return Math.round(value.endsWith('ms') ? parseFloat(value) : parseFloat(value) * 1000);
     }),
   );
 
 test.describe('reveal motion', () => {
-  test('the stagger applies per index: 0, 50, 100 and 150ms', async ({ page }) => {
+  test('the stagger applies per index: 0, 50 and 100ms', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/en/');
-    await expect(page.locator('[data-reveal="in"]')).toHaveCount(4);
-    expect(await delaysMs(page)).toEqual([0, 50, 100, 150]);
+    await expect(page.locator('[data-hero] [data-reveal="in"]')).toHaveCount(3);
+    expect(await delaysMs(page)).toEqual([0, 50, 100]);
   });
 
   test('reduced motion: every delay is 0', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/en/');
-    await expect(page.locator('[data-reveal="in"]')).toHaveCount(4);
-    expect(await delaysMs(page)).toEqual([0, 0, 0, 0]);
+    await expect(page.locator('[data-hero] [data-reveal="in"]')).toHaveCount(3);
+    expect(await delaysMs(page)).toEqual([0, 0, 0]);
   });
 
   for (const [lang, linkName] of pages) {
@@ -119,8 +121,14 @@ test.describe('reveal motion', () => {
       )
       .toEqual({ opacity: '1', transform: 'none', animationName: 'fade-in', duration: '0.16s' });
 
-    // Every revealed element ends visible with no transform.
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    // Every revealed element ends visible with no transform once the page has been read through
+    // (an item jumped over is revealed when it is scrolled back into view, not before).
+    await page.evaluate(async () => {
+      for (let y = 0; y <= document.body.scrollHeight; y += 100) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+      }
+    });
     await expect
       .poll(async () =>
         (await revealed(page)).every((i) => i.opacity === '1' && i.transform === 'none'),
@@ -149,14 +157,8 @@ test.describe('reveal motion', () => {
       await page.setViewportSize({ width, height });
       await page.goto('/en/');
       await page.waitForLoadState('load');
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      // Wait for the state, not for time: every item has entered and finished fading in.
-      await expect
-        .poll(async () =>
-          (await revealed(page)).every((i) => i.state === 'in' && i.opacity === '1'),
-        )
-        .toBe(true);
-      await page.evaluate(() => window.scrollTo(0, 0));
+      // Read the page through (waits for state, not time: every item entered and finished fading).
+      await revealAll(page);
       expect(await layoutShift(page)).toBe(0);
     });
   }

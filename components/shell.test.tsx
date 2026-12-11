@@ -81,7 +81,9 @@ describe('SiteFooter', () => {
   it('renders the contentinfo landmark with translated copy', () => {
     const t = getDictionary('es');
     const root = parse(renderToStaticMarkup(<SiteFooter lang="es" />));
-    expect(root.querySelector('footer')?.textContent).toContain(t.footer.copy);
+    expect(root.querySelector('footer')?.textContent).toContain(
+      t.footer.copy.replace('{year}', String(new Date().getFullYear())),
+    );
     expect(root.querySelector('footer')?.textContent).toContain(t.nav.projects);
     expect(root.querySelector('a[href="/es/#contact"]')).not.toBeNull();
   });
