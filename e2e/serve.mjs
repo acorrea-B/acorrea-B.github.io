@@ -21,7 +21,8 @@ const types = {
 function resolveFile(urlPath) {
   const target = normalize(join(root, decodeURIComponent(urlPath)));
   if (!target.startsWith(root)) return null;
-  const file = existsSync(target) && statSync(target).isDirectory() ? join(target, 'index.html') : target;
+  const file =
+    existsSync(target) && statSync(target).isDirectory() ? join(target, 'index.html') : target;
   return existsSync(file) && statSync(file).isFile() ? file : null;
 }
 

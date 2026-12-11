@@ -66,9 +66,12 @@ for (const path of ['/', '/en/', '/es/']) {
       }
     }
 
-    // The CSS really applied: the page background is no longer the browser default.
-    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(background).not.toBe('rgba(0, 0, 0, 0)');
+    // The CSS really applied: the body has a background color or gradient of its own.
+    const painted = await page.evaluate(() => {
+      const style = getComputedStyle(document.body);
+      return style.backgroundColor !== 'rgba(0, 0, 0, 0)' || style.backgroundImage !== 'none';
+    });
+    expect(painted, 'body background is painted by the stylesheet').toBe(true);
     expect(consoleErrors).toEqual([]);
   });
 }
