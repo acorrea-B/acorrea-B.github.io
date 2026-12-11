@@ -65,5 +65,5 @@ jobs:
       - name: Playwright e2e
         run: npm run e2e
         env:
-          CI: "1"
+          CI: '1'
           HOME: /root
