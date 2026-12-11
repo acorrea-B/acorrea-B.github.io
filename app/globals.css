@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Palettes are HSL: Ink Blue hue 215, neutrals at 10% saturation
+ * (background 96/8, card 92/12, secondary 88/16, text 8/94 in light/dark).
+ */
+@theme {
+  --color-background: hsl(215 10% 96%);
+  --color-card: hsl(215 10% 92%);
+  --color-secondary: hsl(215 10% 88%);
+  --color-foreground: hsl(215 10% 8%);
+  --color-muted: hsl(215 10% 32%);
+  --color-accent: hsl(215 70% 38%);
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: hsl(215 10% 8%);
+    --color-card: hsl(215 10% 12%);
+    --color-secondary: hsl(215 10% 16%);
+    --color-foreground: hsl(215 10% 94%);
+    --color-muted: hsl(215 10% 70%);
+    --color-accent: hsl(215 80% 70%);
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+.link {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link[aria-current='page'] {
+  font-weight: 600;
+}
+
+/* Motion is a progressive enhancement: no transition when the user opts out. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
