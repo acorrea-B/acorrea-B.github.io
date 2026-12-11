@@ -1,61 +1,200 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. Palettes are HSL: Ink Blue hue 215, neutrals at 10% saturation
- * (background 96/8, card 92/12, secondary 88/16, text 8/94 in light/dark).
+ * Design tokens (approved prototype, spec/tokens.css rev 1). Palettes are HSL and every hue
+ * derives from --brand-h (Ink Blue, 215). Neutrals sit at 10% saturation with the operator's
+ * fixed lightness, light / dark: canvas 96 / 8, surface 92 / 12, surface-2 88 / 16, ink 8 / 94.
+ * Each colour holds its light and dark value in one light-dark() declaration, resolved by
+ * color-scheme, which follows the OS unless <html data-scheme="light|dark"> forces one.
+ *
+ * `static` keeps every token as a CSS variable even when no utility uses it yet.
  */
-@theme {
-  --color-background: hsl(215 10% 96%);
-  --color-card: hsl(215 10% 92%);
-  --color-secondary: hsl(215 10% 88%);
-  --color-foreground: hsl(215 10% 8%);
-  --color-muted: hsl(215 10% 32%);
-  --color-accent: hsl(215 70% 38%);
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --container-*: initial;
+  --breakpoint-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Surfaces. */
+  --color-canvas: light-dark(hsl(var(--brand-h) 10% 96%), hsl(var(--brand-h) 10% 8%));
+  --color-surface: light-dark(hsl(var(--brand-h) 10% 92%), hsl(var(--brand-h) 10% 12%));
+  --color-surface-2: light-dark(hsl(var(--brand-h) 10% 88%), hsl(var(--brand-h) 10% 16%));
 
+  /* Text: ink is the operator value; ink-muted is derived to keep 4.5:1 on every surface. */
+  --color-ink: light-dark(hsl(var(--brand-h) 10% 8%), hsl(var(--brand-h) 10% 94%));
+  --color-ink-muted: light-dark(hsl(var(--brand-h) 10% 34%), hsl(var(--brand-h) 10% 68%));
+
+  /* Lines: line is the decorative hairline; line-strong bounds controls and needs 3:1. */
+  --color-line: light-dark(hsl(var(--brand-h) 10% 80%), hsl(var(--brand-h) 10% 24%));
+  --color-line-strong: light-dark(hsl(var(--brand-h) 10% 46%), hsl(var(--brand-h) 10% 52%));
+
+  /* Brand roles: action (solid fill under action-fg text), accent-text (links, icons),
+     accent-fill (graphic grade, 3:1), accent-wash (soft tint under accent-text). */
+  --color-action: light-dark(hsl(var(--brand-h) 75% 28%), hsl(var(--brand-h) 80% 68%));
+  --color-action-hover: light-dark(hsl(var(--brand-h) 75% 22%), hsl(var(--brand-h) 80% 74%));
+  --color-action-fg: light-dark(hsl(var(--brand-h) 10% 98%), hsl(var(--brand-h) 10% 8%));
+  --color-accent-text: light-dark(hsl(var(--brand-h) 80% 22%), hsl(var(--brand-h) 90% 74%));
+  --color-accent-fill: light-dark(hsl(var(--brand-h) 70% 32%), hsl(var(--brand-h) 80% 60%));
+  --color-accent-wash: light-dark(hsl(var(--brand-h) 60% 88%), hsl(var(--brand-h) 45% 20%));
+  --color-focus-ring: var(--color-accent-text);
+
+  /* Semantic states: own hue and saturation, independent of --brand-h (text on wash >= 4.5:1). */
+  --color-evidence-text: light-dark(hsl(175 80% 24%), hsl(175 60% 64%));
+  --color-evidence-wash: light-dark(hsl(175 45% 86%), hsl(175 45% 16%));
+  --color-review-text: light-dark(hsl(32 90% 26%), hsl(38 90% 66%));
+  --color-review-wash: light-dark(hsl(40 85% 86%), hsl(38 60% 16%));
+  --color-error-text: light-dark(hsl(355 75% 36%), hsl(355 90% 74%));
+  --color-error-wash: light-dark(hsl(355 70% 90%), hsl(355 55% 18%));
+  --color-success-text: light-dark(hsl(145 75% 22%), hsl(145 60% 64%));
+  --color-success-wash: light-dark(hsl(145 45% 86%), hsl(145 45% 16%));
+
+  /* Typography: system stacks only, nothing is fetched from a third party. */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif:
+    'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, 'Times New Roman',
+    serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-caption: 10px;
+  --text-caption--line-height: 2.3;
+  --text-label: 12px;
+  --text-label--line-height: 1.33;
+  --text-label--letter-spacing: 0.004em;
+  --text-meta: 13px;
+  --text-meta--line-height: 1.54;
+  --text-meta--letter-spacing: 0.004em;
+  --text-body: 14px;
+  --text-body--line-height: 1.64;
+  --text-body--letter-spacing: 0.004em;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 1.53;
+  --text-body-md--letter-spacing: 0.003em;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.69;
+  --text-body-lg--letter-spacing: 0.048px;
+  --text-title-sm: 18px;
+  --text-title-sm--line-height: 1.22;
+  --text-title-sm--letter-spacing: -0.017em;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.2;
+  --text-subheading--letter-spacing: -0.1px;
+  --text-heading-sm: 32px;
+  --text-heading-sm--line-height: 1.25;
+  --text-heading-sm--letter-spacing: -0.8px;
+  --text-display: 52px;
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -1.092px;
+
+  /* Spacing: named px steps; section is the 96px gap between sections, hit the 44px target. */
+  --spacing-0: 0px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-56: 56px;
+  --spacing-64: 64px;
+  --spacing-72: 72px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-160: 160px;
+  --spacing-section: 96px;
+  --spacing-hit: 44px;
+
+  --container-page: 1200px;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Radius: pill controls, hairline cards. Surfaces are flat: one overlay shadow only. */
+  --radius-icons: 4px;
+  --radius-inputs: 6px;
+  --radius-cards: 10px;
+  --radius-feature-card: 16px;
+  --radius-buttons: 9999px;
+  --radius-tags: 9999px;
+  --radius-full: 9999px;
+  --shadow-overlay: 0 12px 45px 0 hsl(var(--brand-h) 30% 5% / 0.18);
+
+  /* Motion ("Settle", spec/motion.md): only transform and opacity animate. Stagger delay is
+     calc(var(--stagger-step) * min(var(--i), var(--stagger-max))). */
+  --duration-instant: 90ms;
+  --duration-short: 160ms;
+  --duration-base: 240ms;
+  --duration-long: 420ms;
+  --duration-ambient: 900ms;
+  --duration-loop: 1400ms;
+  --duration-scheme: 200ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --duration-fast: 150ms;
-  --duration-base: 250ms;
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 50ms;
+  --stagger-max: 5;
+  --enter-y: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: hsl(215 10% 8%);
-    --color-card: hsl(215 10% 12%);
-    --color-secondary: hsl(215 10% 16%);
-    --color-foreground: hsl(215 10% 94%);
-    --color-muted: hsl(215 10% 70%);
-    --color-accent: hsl(215 80% 70%);
+/* Brand hue: Ink Blue is the only palette; one variable drives neutrals, brand roles, shadow. */
+:root {
+  --brand-h: 215;
+  color-scheme: light dark;
+}
+
+/* Scheme: follow the OS by default; data-scheme (set by the head script) forces one. */
+[data-scheme='light'] {
+  color-scheme: light;
+}
+[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-line);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 }
 
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
-}
-
-.link {
-  color: var(--color-accent);
-  text-underline-offset: 4px;
-  transition: opacity var(--duration-fast) var(--ease-standard);
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-.link[aria-current='page'] {
-  font-weight: 600;
-}
-
-/* Motion is a progressive enhancement: no transition when the user opts out. */
+/* Reduced motion: entrances keep a short fade and drop every offset; scheme changes are instant. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  :root {
+    --enter-y: 0px;
+    --duration-instant: 0ms;
+    --duration-base: var(--duration-short);
+    --duration-long: var(--duration-short);
+    --duration-ambient: 0ms;
+    --duration-scheme: 0ms;
+    --duration-loop: 0ms;
+    --stagger-step: 0ms;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
