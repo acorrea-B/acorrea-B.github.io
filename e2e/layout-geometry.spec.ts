@@ -66,41 +66,53 @@ for (const width of viewports) {
         }
       });
 
-      test('stack: a symmetric bento with Cloud first and the last row closing it', async ({
+      test('stack: Cloud spans two columns beside Quality, the last row closes it, no empty cards', async ({
         page,
       }) => {
         await open(page, lang, width);
         const groups = await boxes(page.locator('#stack [data-stack-group]'));
         expect(groups).toHaveLength(5);
-        // DOM order: Cloud, Backend, Quality, AI, Personal.
-        const [cloud, backend, quality, ai, personal] = groups;
+        // DOM order: Cloud, Quality, Backend, AI, Personal.
+        const [cloud, quality, backend, ai, personal] = groups;
 
         if (width >= 1024) {
-          // Three columns, two rows; Cloud spans both rows of the first column.
-          same(backend.top, quality.top, 'row 1 tops');
-          same(backend.bottom, quality.bottom, 'row 1 bottoms');
-          same(ai.top, personal.top, 'row 2 tops');
-          same(ai.bottom, personal.bottom, 'row 2 bottoms');
-          same(backend.left, ai.left, 'column 2 lefts');
-          same(backend.right, ai.right, 'column 2 rights');
+          // Three columns, two rows: Cloud spans columns 1-2 of row 1, Quality closes it.
+          same(cloud.top, quality.top, 'row 1 tops');
+          same(cloud.bottom, quality.bottom, 'row 1 bottoms');
+          same(backend.top, ai.top, 'row 2 tops (Backend, AI)');
+          same(ai.top, personal.top, 'row 2 tops (AI, Personal)');
+          same(backend.bottom, ai.bottom, 'row 2 bottoms (Backend, AI)');
+          same(ai.bottom, personal.bottom, 'row 2 bottoms (AI, Personal)');
+          same(cloud.left, backend.left, 'column 1 lefts');
+          same(cloud.right, ai.right, 'Cloud right closes column 2');
           same(quality.left, personal.left, 'column 3 lefts');
           same(quality.right, personal.right, 'column 3 rights');
-          same(cloud.top, backend.top, 'Cloud top');
-          same(cloud.bottom, ai.bottom, 'Cloud bottom closes the last row');
-          expect(cloud.right).toBeLessThan(backend.left);
+          expect(cloud.right).toBeLessThan(quality.left);
+          expect(quality.bottom).toBeLessThan(personal.top);
+
+          // No card keeps a large empty band under its last chip (padding excluded).
+          const empty = await page.evaluate(() =>
+            [...document.querySelectorAll<HTMLElement>('#stack [data-stack-group]')].map((card) => {
+              const chips = card.querySelectorAll('li');
+              const last = chips[chips.length - 1].getBoundingClientRect().bottom;
+              const pad = parseFloat(getComputedStyle(card).paddingBottom);
+              return card.getBoundingClientRect().bottom - pad - last;
+            }),
+          );
+          for (const space of empty) expect(space).toBeLessThanOrEqual(48);
         } else if (width >= 768) {
-          // Cloud takes the full width, then a 2x2 grid.
-          same(cloud.left, backend.left, 'Cloud left');
-          same(cloud.right, quality.right, 'Cloud right');
-          expect(cloud.bottom).toBeLessThanOrEqual(backend.top + tolerance);
-          same(backend.top, quality.top, 'row 1 tops');
-          same(backend.bottom, quality.bottom, 'row 1 bottoms');
+          // Cloud takes the full width, then a 2x2 grid with no hole.
+          same(cloud.left, quality.left, 'Cloud left');
+          same(cloud.right, backend.right, 'Cloud right');
+          expect(cloud.bottom).toBeLessThanOrEqual(quality.top + tolerance);
+          same(quality.top, backend.top, 'row 1 tops');
+          same(quality.bottom, backend.bottom, 'row 1 bottoms');
           same(ai.top, personal.top, 'row 2 tops');
           same(ai.bottom, personal.bottom, 'row 2 bottoms');
-          same(backend.left, ai.left, 'column 1 lefts');
-          same(backend.right, ai.right, 'column 1 rights');
-          same(quality.left, personal.left, 'column 2 lefts');
-          same(quality.right, personal.right, 'column 2 rights');
+          same(quality.left, ai.left, 'column 1 lefts');
+          same(quality.right, ai.right, 'column 1 rights');
+          same(backend.left, personal.left, 'column 2 lefts');
+          same(backend.right, personal.right, 'column 2 rights');
         } else {
           for (const box of groups) {
             same(box.left, cloud.left, 'single column left');
@@ -109,20 +121,28 @@ for (const width of viewports) {
         }
       });
 
-      test('projects: two equal-height cards with aligned footers; More soon spans both', async ({
+      test('projects: equal-height cards, footer right under the chips; More soon spans both', async ({
         page,
       }) => {
         await open(page, lang, width);
         const cards = await boxes(page.locator('#projects [data-project]'));
-        const footers = await boxes(page.locator('#projects [data-project] p:last-child'));
         const [soon] = await boxes(page.locator('#projects [data-project-soon]'));
         expect(cards).toHaveLength(2);
-        expect(footers).toHaveLength(2);
+
+        // The footer (domain or "No public link") follows the last chip row directly.
+        const gaps = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('#projects [data-project]')].map((card) => {
+            const chips = card.querySelectorAll('li');
+            const last = chips[chips.length - 1].getBoundingClientRect().bottom;
+            const footer = card.querySelector('p:last-child')!.getBoundingClientRect().top;
+            return footer - last;
+          }),
+        );
+        for (const gap of gaps) expect(gap).toBeLessThanOrEqual(24);
 
         if (width >= 1024) {
           same(cards[0].top, cards[1].top, 'card tops');
-          same(cards[0].bottom, cards[1].bottom, 'card bottoms');
-          same(footers[0].top, footers[1].top, 'footer rows line up');
+          same(cards[0].bottom, cards[1].bottom, 'cards are equal height');
           expect(cards[0].right).toBeLessThan(cards[1].left);
           same(soon.left, cards[0].left, 'More soon left');
           same(soon.right, cards[1].right, 'More soon right');
