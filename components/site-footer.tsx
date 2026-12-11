@@ -15,7 +15,7 @@ export function SiteFooter({ lang }: { lang: Locale }) {
       <div
         className={`${pageColumn} flex flex-wrap items-center justify-between gap-16 py-24 text-meta text-ink-muted`}
       >
-        <p>{t.footer.copy}</p>
+        <p>{t.footer.copy.replace('{year}', String(new Date().getFullYear()))}</p>
         <div className="flex flex-wrap items-center gap-x-24 gap-y-4">
           <a href={`/${lang}/`} className={`${footerLink} font-mono`}>
             <Icon name="globe" />

@@ -15,6 +15,7 @@
     "projects": "Projects",
     "stack": "Stack",
     "education": "Education",
+    "about": "About",
     "contact": "Contact"
   },
   "scheme": {
@@ -24,8 +25,9 @@
     "dark": "Dark"
   },
   "footer": {
-    "copy": "© 2026 Janier Alejandro Banguera Correa",
-    "domain": "acorrea-b.com"
+    "copy": "© {year} Janier Alejandro Banguera Correa",
+    "domain": "acorrea-b.com",
+    "top": "Back to top"
   },
   "home": {
     "eyebrow": "Backend & Cloud Engineer",
@@ -41,5 +43,191 @@
       "en": "EN",
       "es": "ES"
     }
+  },
+  "hero": {
+    "name": "Janier Alejandro Banguera Correa",
+    "role": "Senior Backend Engineer — Python & Serverless AWS · Payments & Fintech · AI Harness Engineering",
+    "location": "Colombia (UTC-5) · Remote only",
+    "available": "Open to remote roles",
+    "lead": "I build payment and fintech backends on serverless AWS, and AI harnesses that keep LLM agents governed by contracts and verification.",
+    "stat": {
+      "1": {
+        "v": "7+ years",
+        "l": "in Python and AWS"
+      },
+      "2": {
+        "v": "10M+ users",
+        "l": "on the mobile app backend I led"
+      },
+      "3": {
+        "v": "−99%",
+        "l": "backend infrastructure cost"
+      }
+    }
+  },
+  "cta": {
+    "contact": "Contact me",
+    "projects": "See projects"
+  },
+  "timeline": {
+    "1": {
+      "role": "Python Engineer",
+      "co": "Kiu Systems",
+      "when": "Oct 2025 — present",
+      "dur": "1 yr 2 mos",
+      "s": "Cut payment gateway integration time from 3 months to 15 person-days by turning technical and business knowledge into reusable skills (Neopayment, IATA IFG).",
+      "a1": "Cut payment gateway integration time from [[3 months to 15 person-days]] by turning technical and business knowledge into reusable skills (Neopayment, IATA IFG).",
+      "a2": "Built idempotency, webhook processing, transaction state handling, retries, reversals and reconciliation into the payment integrations.",
+      "a3": "Led the move of card encryption to AWS KMS: managed keys, rotation and audited access, for PCI DSS compliance.",
+      "a4": "Built a shared Python library for AWS Secrets Manager that standardized how secrets are read and removed them from .env files and environment variables.",
+      "a5": "Moved Django static files to S3, separating their delivery from the app server and improving latency and scalability.",
+      "a6": "Built and ran payment services on Kubernetes (EKS) to platform standards: optimized Docker images, structured logging, health probes, graceful shutdown and resource limits; worked with DevOps on deployments and incident response.",
+      "a7": "Proposed an AI harness for payment recovery that tracks payment status in real time and turns failed transactions into sales-recovery opportunities for airlines.",
+      "st1": "3 months → 15 person-days"
+    },
+    "2": {
+      "role": "Python Engineer",
+      "co": "OMNI.PRO",
+      "when": "Feb 2023 — Oct 2025",
+      "dur": "2 yrs 8 mos",
+      "s": "Led the redesign of the Order Management System into microservices on AWS (CDK, ECS, API Gateway, PostgreSQL, MongoDB).",
+      "a1": "Led the redesign of the Order Management System into microservices on AWS (CDK, ECS, API Gateway, PostgreSQL, MongoDB).",
+      "a2": "Designed event-driven flows with SQS and EventBridge, message contracts with Protobuf, and infrastructure as code with AWS CDK and Terraform.",
+      "a3": "Integrated and ran e-commerce payments with Adyen: idempotency, notification webhooks, transaction states, reversals and reconciliation.",
+      "a4": "Cut backend infrastructure costs by [[99%]].",
+      "a5": "Led the backend of a mobile app with [[10M+ users]] in Mexico.",
+      "a6": "Designed a push notification system that reaches [[2M+ users]] in under [[5 minutes]].",
+      "a7": "Built serverless flows with Lambda, API Gateway and S3: parts of the OMS, notification delivery and report generation.",
+      "a8": "Paid down major technical debt, improving maintainability and performance.",
+      "st1": "−99% infra cost",
+      "st2": "10M+ users",
+      "st3": "2M+ pushes < 5 min"
+    },
+    "3": {
+      "role": "Python Engineer",
+      "co": "Tpaga",
+      "when": "Sep 2021 — Feb 2023",
+      "dur": "1 yr 5 mos",
+      "s": "Built and maintained the backend of a digital wallet with 2M+ active users (Python, Ruby).",
+      "a1": "Built and maintained the backend of a digital wallet with [[2M+ active users]] (Python, Ruby).",
+      "a2": "Led bank and payment gateway integrations (Mercado Pago).",
+      "a3": "Handled idempotency, provider webhooks, reversals and reconciliation in wallet transactions every day.",
+      "a4": "Worked with PostgreSQL and Oracle, tested with RSpec (Ruby) and Pytest, and ran CI/CD pipelines with Jenkins and GitHub Actions.",
+      "a5": "Recognized internally for consistent delivery and ongoing infrastructure improvements.",
+      "st1": "2M+ active users"
+    },
+    "4": {
+      "role": "Python Engineer",
+      "co": "Namtrik Development",
+      "when": "Sep 2019 — Sep 2021",
+      "dur": "2 yrs",
+      "s": "Led Rúbrica, the first digital signature system in the Cauca region, from requirements to production.",
+      "a1": "Led Rúbrica, the first digital signature system in the Cauca region, from requirements to production.",
+      "a2": "Designed the AWS architecture and built the backend (Django, Java) and the frontend (Vue.js).",
+      "a3": "Built serverless services on AWS (Lambda, API Gateway, DynamoDB, EC2, QLDB, Cognito, Rekognition) in Python (Django, FastAPI, Flask), with REST and GraphQL APIs, tests in Pytest, Unittest and the Django test framework, and logging.",
+      "a4": "Built facial recognition flows with Lambda, S3 and Rekognition, plus file upload and download through S3 presigned URLs, deployed with AWS SAM.",
+      "a5": "Automated deployments and launched to production.",
+      "st1": "First digital signature in Cauca"
+    },
+    "title": "Where I have worked",
+    "expand": "Expand all",
+    "collapse": "Collapse all"
+  },
+  "projects": {
+    "1": {
+      "t": "AI Harness Engineering: Profile and CV Evaluation",
+      "when": "2025 — present",
+      "b": "A Rust harness with Ollama that reads CVs, infers target roles and publishes verified profile revisions.",
+      "status": "Live"
+    },
+    "2": {
+      "t": "Factory Harness and DevKnowledge",
+      "when": "2025 — present",
+      "b": "A multi-agent harness that governs Claude Code, Codex and Gemini under the same rules: 29 roles, 54 versioned skills and a Go runtime. In real use on 7 repositories, with 2,000+ commits and 500+ PRs.",
+      "status": "In use"
+    },
+    "eyebrow": "Projects",
+    "title": "Things I have built",
+    "lead": "A short, curated list of what I have built and run.",
+    "selected": {
+      "eyebrow": "Selected projects",
+      "title": "Work you can open and use",
+      "all": "All projects"
+    },
+    "nolink": "No public link",
+    "visit": "Visit",
+    "newtab": "(opens in a new tab)",
+    "soon": {
+      "t": "More soon",
+      "b": "New projects will appear here as they ship."
+    }
+  },
+  "experience": {
+    "1": {
+      "t": "Payments & fintech",
+      "b": "Gateway and bank integrations (Adyen, Mercado Pago) with idempotency, webhooks, reversals and reconciliation; card encryption on AWS KMS for PCI DSS."
+    },
+    "2": {
+      "t": "Serverless AWS",
+      "b": "Python backends on Lambda, API Gateway, SQS, EventBridge and DynamoDB, deployed with SAM, CDK and Terraform."
+    },
+    "3": {
+      "t": "AI harness engineering",
+      "b": "LLM agents governed by contracts and deterministic verification; OpenAI, Claude, Gemini and Ollama with schema-validated outputs, fail-closed checks and evals."
+    },
+    "eyebrow": "Experience",
+    "title": "What I do"
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "title": "Tools I reach for",
+    "g1": "Backend",
+    "g2": "Cloud & data",
+    "g3": "Quality & delivery",
+    "g4": "AI",
+    "g5": "Personal projects",
+    "languages": {
+      "t": "Languages",
+      "b": "Spanish (native), English (B1)"
+    },
+    "terms": {
+      "multiAgent": "Multi-agent",
+      "idempotency": "Idempotency",
+      "webhooks": "Webhooks",
+      "reconciliation": "Reconciliation",
+      "aiHarnessEngineering": "AI harness engineering",
+      "llmAgents": "LLM agents",
+      "llmEvals": "LLM evals"
+    }
+  },
+  "education": {
+    "1": {
+      "t": "Computer Science Engineering (Bachelor's Degree in Computer Science)",
+      "s": "Institución Universitaria Colegio Mayor del Cauca",
+      "when": "2017–2020"
+    },
+    "2": {
+      "t": "Technologist in Software and Multimedia Application Development",
+      "s": "Institución Universitaria Colegio Mayor del Cauca",
+      "when": "2014–2017"
+    },
+    "eyebrow": "Education",
+    "title": "Where I studied"
+  },
+  "about": {
+    "eyebrow": "About",
+    "title": "A little about me",
+    "body": "I am a senior backend engineer with 7+ years in Python and AWS, specialized in serverless architecture, payments and fintech. I also design AI harnesses: LLM agents governed by contracts and deterministic verification, with context assembly, schema-validated outputs, fail-closed checks and evals."
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Let us talk",
+    "lead": "I am looking for remote roles. Write to me on LinkedIn or see my work on GitHub.",
+    "email": "Email",
+    "cv": "Download CV (English)",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "himalayas": "Himalayas",
+    "website": "Website"
   }
 }
