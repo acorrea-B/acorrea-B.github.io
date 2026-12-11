@@ -29,8 +29,11 @@ function ProjectBody({ project, t }: { project: Project; t: Dictionary }) {
       </div>
       <p className="mt-8 max-w-[62ch] text-body-md text-ink-muted">{text.b}</p>
       <ul className="mt-16 flex flex-wrap gap-8">
-        {chipLabels(project.tech, t).map((label) => (
-          <li key={label} className="rounded-tags bg-surface-2 px-12 py-4 text-meta font-medium">
+        {chipLabels(project.tech, t).map((label, index) => (
+          <li
+            key={`${index}-${label}`}
+            className="rounded-tags bg-surface-2 px-12 py-4 text-meta font-medium"
+          >
             {label}
           </li>
         ))}

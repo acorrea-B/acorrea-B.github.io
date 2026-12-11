@@ -35,9 +35,9 @@ export function Stack({ lang }: { lang: Locale }) {
                 <span>{t.stack[group.id]}</span>
               </h3>
               <ul className="flex flex-wrap gap-8">
-                {chipLabels(group.items, t).map((label) => (
+                {chipLabels(group.items, t).map((label, index) => (
                   <li
-                    key={label}
+                    key={`${index}-${label}`}
                     className="rounded-tags bg-surface-2 px-12 py-4 text-meta font-medium"
                   >
                     {label}

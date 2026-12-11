@@ -2,10 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 
+import { JsonLd } from '@/components/json-ld';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { getDictionary, isLocale, locales } from '@/lib/i18n';
 import { schemeInitScript } from '@/lib/scheme';
+import { buildJsonLd, buildMetadata } from '@/lib/seo';
 
 import '../globals.css';
 
@@ -24,8 +26,7 @@ export const viewport: Viewport = { colorScheme: 'light dark' };
 export async function generateMetadata({ params }: Pick<LayoutProps, 'params'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { meta } = getDictionary(lang);
-  return { title: meta.title, description: meta.description };
+  return buildMetadata(lang);
 }
 
 const skipLink =
@@ -54,6 +55,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps) {
           {children}
         </main>
         <SiteFooter lang={lang} />
+        <JsonLd data={buildJsonLd(lang)} />
       </body>
     </html>
   );
