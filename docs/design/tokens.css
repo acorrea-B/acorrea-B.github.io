@@ -1,0 +1,259 @@
+/* Design token contract: site-content-style-refresh (rev 1, 2026-12-10).
+   Same names, scales and values the real app/globals.css @theme adopts
+   (the real file imports only tailwindcss/theme.css and utilities.css in
+   layers; this standalone file imports the whole of tailwindcss so the
+   prototype can build it).
+
+   Runtime switches live on <html>:
+     data-hue="1|2|3"          brand hue preset (defaults to 2)
+     data-scheme="light|dark"  manual scheme; absent = follow the OS
+     data-motion="reduced"     manual reduced motion; the OS setting always applies too
+   Every colour is hsl(); every hue derives from --brand-h. Light and dark
+   values sit in one declaration through light-dark(), resolved by color-scheme. */
+@import 'tailwindcss';
+
+@theme static {
+  --color-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --container-*: initial;
+  --breakpoint-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+
+  /* Surfaces. Neutrals: saturation 10%, hue = --brand-h, lightness fixed by
+     the operator (dark / light): canvas 8 / 96, surface 12 / 92, surface-2 16 / 88. */
+  --color-canvas: light-dark(hsl(var(--brand-h) 10% 96%), hsl(var(--brand-h) 10% 8%));
+  --color-surface: light-dark(hsl(var(--brand-h) 10% 92%), hsl(var(--brand-h) 10% 12%));
+  --color-surface-2: light-dark(hsl(var(--brand-h) 10% 88%), hsl(var(--brand-h) 10% 16%));
+
+  /* Text. ink 94 / 8 is the operator value; ink-muted is derived (34 light,
+     68 dark) to keep 4.5:1 on every surface. */
+  --color-ink: light-dark(hsl(var(--brand-h) 10% 8%), hsl(var(--brand-h) 10% 94%));
+  --color-ink-muted: light-dark(hsl(var(--brand-h) 10% 34%), hsl(var(--brand-h) 10% 68%));
+
+  /* Lines. line is the decorative hairline (80 light, 24 dark); line-strong
+     bounds interactive controls and needs 3:1 (46 light, 52 dark). */
+  --color-line: light-dark(hsl(var(--brand-h) 10% 80%), hsl(var(--brand-h) 10% 24%));
+  --color-line-strong: light-dark(hsl(var(--brand-h) 10% 46%), hsl(var(--brand-h) 10% 52%));
+
+  /* Brand roles. action = solid CTA fill with action-fg text; accent-text =
+     links and icon strokes (text grade); accent-fill = meters, indicators,
+     the active-nav bar (graphic grade, 3:1); accent-wash = soft tint carrying
+     accent-text. focus-ring uses the text grade (3:1 on every surface). */
+  --color-action: light-dark(hsl(var(--brand-h) 75% 28%), hsl(var(--brand-h) 80% 68%));
+  --color-action-hover: light-dark(hsl(var(--brand-h) 75% 22%), hsl(var(--brand-h) 80% 74%));
+  --color-action-fg: light-dark(hsl(var(--brand-h) 10% 98%), hsl(var(--brand-h) 10% 8%));
+  --color-accent-text: light-dark(hsl(var(--brand-h) 80% 22%), hsl(var(--brand-h) 90% 74%));
+  --color-accent-fill: light-dark(hsl(var(--brand-h) 70% 32%), hsl(var(--brand-h) 80% 60%));
+  --color-accent-wash: light-dark(hsl(var(--brand-h) 60% 88%), hsl(var(--brand-h) 45% 20%));
+  --color-focus-ring: var(--color-accent-text);
+
+  /* Semantic states: own hue and saturation, independent of --brand-h.
+     Each has a text colour and a wash it sits on (text on wash >= 4.5:1). */
+  --color-evidence-text: light-dark(hsl(175 80% 24%), hsl(175 60% 64%));
+  --color-evidence-wash: light-dark(hsl(175 45% 86%), hsl(175 45% 16%));
+  --color-review-text: light-dark(hsl(32 90% 26%), hsl(38 90% 66%));
+  --color-review-wash: light-dark(hsl(40 85% 86%), hsl(38 60% 16%));
+  --color-error-text: light-dark(hsl(355 75% 36%), hsl(355 90% 74%));
+  --color-error-wash: light-dark(hsl(355 70% 90%), hsl(355 55% 18%));
+  --color-success-text: light-dark(hsl(145 75% 22%), hsl(145 60% 64%));
+  --color-success-wash: light-dark(hsl(145 45% 86%), hsl(145 45% 16%));
+
+  /* Brand watermark: monogram, one colour, low alpha, decorative only (aria-hidden,
+     exempt from contrast, never behind body text at more than this alpha). */
+  --color-watermark: light-dark(hsl(var(--brand-h) 10% 8% / 0.05), hsl(var(--brand-h) 10% 94% / 0.06));
+
+  /* Typography: unchanged from the Seline export and its extension steps. */
+  --font-roobert:
+    var(--font-tight-loaded), 'Roobert', 'Inter Tight', ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-inter:
+    var(--font-inter-loaded), 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --text-caption: 10px;
+  --text-caption--line-height: 2.3;
+  --text-caption--letter-spacing: 0px;
+  --text-label: 12px;
+  --text-label--line-height: 1.33;
+  --text-label--letter-spacing: 0.004em;
+  --text-meta: 13px;
+  --text-meta--line-height: 1.54;
+  --text-meta--letter-spacing: 0.004em;
+  --text-body: 14px;
+  --text-body--line-height: 1.64;
+  --text-body--letter-spacing: 0.004em;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 1.53;
+  --text-body-md--letter-spacing: 0.003em;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 1.69;
+  --text-body-lg--letter-spacing: 0.048px;
+  --text-title-sm: 18px;
+  --text-title-sm--line-height: 1.22;
+  --text-title-sm--letter-spacing: -0.017em;
+  --text-subheading: 20px;
+  --text-subheading--line-height: 1.2;
+  --text-subheading--letter-spacing: -0.1px;
+  --text-heading-sm: 32px;
+  --text-heading-sm--line-height: 1.25;
+  --text-heading-sm--letter-spacing: -0.8px;
+  --text-display: 52px;
+  --text-display--line-height: 1.12;
+  --text-display--letter-spacing: -1.092px;
+
+  /* Spacing: named steps; section is the 96px gap between page sections. */
+  --spacing-0: 0px;
+  --spacing-4: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-40: 40px;
+  --spacing-44: 44px;
+  --spacing-48: 48px;
+  --spacing-64: 64px;
+  --spacing-80: 80px;
+  --spacing-96: 96px;
+  --spacing-160: 160px;
+  --spacing-section: 96px;
+  --spacing-hit: 44px;
+
+  --container-page: 1200px;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Radius: pill controls, hairline cards. */
+  --radius-icons: 4px;
+  --radius-inputs: 6px;
+  --radius-cards: 10px;
+  --radius-feature-card: 16px;
+  --radius-buttons: 9999px;
+  --radius-tags: 9999px;
+  --radius-full: 9999px;
+
+  /* Surfaces are flat: no card shadows. One overlay shadow for dialogs and menus. */
+  --shadow-overlay: 0 12px 45px 0 hsl(var(--brand-h) 30% 5% / 0.18);
+
+  /* Motion (values from spec/motion.md: 160 / 240 / 420, ambient 900, stagger 50
+     index cap 5 (6 items): calc(var(--stagger-step) * min(var(--i), var(--stagger-max)))).
+     Durations and stagger are zeroed under reduced motion (below). */
+  --duration-instant: 90ms;
+  --duration-short: 160ms;
+  --duration-base: 240ms;
+  --duration-long: 420ms;
+  --duration-ambient: 900ms;
+  --duration-loop: 1400ms;
+  --duration-scheme: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --stagger-step: 50ms;
+  --stagger-max: 5;
+
+  --animate-page-in: page-in var(--duration-base) var(--ease-emphasized) both;
+  --animate-content-resolve: content-resolve var(--duration-long) var(--ease-emphasized) both;
+  --animate-toast-rise: toast-rise var(--duration-short) var(--ease-emphasized) both;
+  --animate-overlay-in: overlay-in var(--duration-short) var(--ease-standard) both;
+  --animate-dialog-in: dialog-in var(--duration-base) var(--ease-emphasized) both;
+  --animate-skeleton-glow: skeleton-glow var(--duration-loop) var(--ease-standard) infinite;
+  --animate-spinner: spinner-turn 700ms linear infinite;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes content-resolve {
+    from { opacity: 0; transform: translateY(4px); filter: blur(2px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes toast-rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes overlay-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes dialog-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes skeleton-glow {
+    to { transform: translateX(100%); }
+  }
+  @keyframes spinner-turn {
+    to { transform: rotate(360deg); }
+  }
+}
+
+/* Brand hue: one variable drives neutrals, brand roles and the shadow tint.
+   Presets 1=215, 2=165 (default), 3=18, aligned with the art director. */
+:root,
+[data-hue='2'] {
+  --brand-h: 165;
+}
+[data-hue='1'] {
+  --brand-h: 215;
+}
+[data-hue='3'] {
+  --brand-h: 18;
+}
+
+/* Scheme: follow the OS by default; data-scheme forces one. */
+:root {
+  color-scheme: light dark;
+}
+[data-scheme='light'] {
+  color-scheme: light;
+}
+[data-scheme='dark'] {
+  color-scheme: dark;
+}
+
+/* Reduced motion: the OS preference and the manual switch share one rule set.
+   Per spec/motion.md: base and long collapse to the short fade (160ms),
+   stagger is 0, ambient and scheme changes are instant, loops are removed
+   (spinner and skeleton become static views). Consumers drop translate/scale. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-base: var(--duration-short);
+    --duration-long: var(--duration-short);
+    --duration-ambient: 0ms;
+    --duration-scheme: 0ms;
+    --duration-loop: 0ms;
+    --stagger-step: 0ms;
+    --animate-skeleton-glow: none;
+    --animate-spinner: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+[data-motion='reduced'] {
+  --duration-instant: 0ms;
+  --duration-base: var(--duration-short);
+  --duration-long: var(--duration-short);
+  --duration-ambient: 0ms;
+  --duration-scheme: 0ms;
+  --duration-loop: 0ms;
+  --stagger-step: 0ms;
+  --animate-skeleton-glow: none;
+  --animate-spinner: none;
+  scroll-behavior: auto;
+}
