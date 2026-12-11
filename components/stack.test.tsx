@@ -24,13 +24,17 @@ describe('Stack', () => {
       expect(host.querySelector('h2')?.textContent).toBe(t.stack.title);
       expect(host.textContent).toContain(t.stack.eyebrow);
 
+      // Placement order: Cloud (the wide card), Quality, then Backend, AI, Personal.
+      const placed = (['g2', 'g3', 'g1', 'g4', 'g5'] as const).map((id) =>
+        content.stack.find((g) => g.id === id)!,
+      );
       const groups = [...host.querySelectorAll('[data-stack-group]')];
       expect(groups.map((g) => g.querySelector('h3')?.textContent)).toEqual(
-        content.stack.map((g) => t.stack[g.id]),
+        placed.map((g) => t.stack[g.id]),
       );
       groups.forEach((group, index) => {
         const chips = [...group.querySelectorAll('ul > li')].map((li) => li.textContent);
-        expect(chips).toEqual(chipLabels(content.stack[index]!.items, t));
+        expect(chips).toEqual(chipLabels(placed[index]!.items, t));
       });
     });
   }

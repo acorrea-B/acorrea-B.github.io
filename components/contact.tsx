@@ -27,41 +27,41 @@ export function Contact({ lang }: { lang: Locale }) {
       eyebrowText={t.contact.eyebrow}
       title={t.contact.title}
       layout="framed"
-    >
-      <p className="mt-12 text-body-lg text-ink-muted">{t.contact.lead}</p>
-      <div className="mt-32 flex flex-wrap gap-12 max-sm:flex-col max-sm:items-stretch">
-        <a href={`mailto:${content.contact.email}`} className={buttonPrimary}>
-          <Icon name="mail" />
-          <span>
-            <span className="sr-only">{t.contact.email}: </span>
-            {content.contact.email}
-          </span>
-        </a>
-        {content.cv && (
-          <a href={content.cv.href} download className={buttonGhost}>
-            <Icon name="file-down" />
-            <span>{t.contact.cv}</span>
-          </a>
-        )}
-      </div>
-      <div className="mt-12 flex flex-wrap gap-12 max-sm:flex-col max-sm:items-stretch">
-        {content.contact.links.map((link) => (
-          <a
-            key={link.kind}
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={buttonGhost}
-          >
-            <Icon name={profileIcons[link.kind]} />
-            <span>{t.contact[link.kind]}</span>
-            <span className="sr-only">{t.projects.newtab}</span>
-            <span className="text-ink-muted">
-              <Icon name="arrow-up-right" />
+      aside={
+        <div className="grid gap-12 sm:grid-cols-2 xl:flex xl:flex-nowrap">
+          <a href={`mailto:${content.contact.email}`} className={buttonPrimary}>
+            <Icon name="mail" />
+            <span>
+              <span className="sr-only">{t.contact.email}: </span>
+              {content.contact.email}
             </span>
           </a>
-        ))}
-      </div>
+          {content.cv && (
+            <a href={content.cv.href} download className={buttonGhost}>
+              <Icon name="file-down" />
+              <span>{t.contact.cv}</span>
+            </a>
+          )}
+          {content.contact.links.map((link) => (
+            <a
+              key={link.kind}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonGhost}
+            >
+              <Icon name={profileIcons[link.kind]} />
+              <span>{t.contact[link.kind]}</span>
+              <span className="sr-only">{t.projects.newtab}</span>
+              <span className="text-ink-muted">
+                <Icon name="arrow-up-right" />
+              </span>
+            </a>
+          ))}
+        </div>
+      }
+    >
+      <p className="mt-12 text-body-lg text-ink-muted">{t.contact.lead}</p>
     </Section>
   );
 }

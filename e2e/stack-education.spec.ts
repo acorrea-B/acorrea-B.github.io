@@ -17,11 +17,15 @@ test.describe('stack and education sections', () => {
 
         const stack = page.locator('#stack');
         await expect(stack.getByRole('heading', { level: 2 })).toHaveText(t.stack.title);
+        // Placement order: Cloud (the wide card), Quality, then Backend, AI, Personal.
+        const placed = (['g2', 'g3', 'g1', 'g4', 'g5'] as const).map((id) =>
+          content.stack.find((g) => g.id === id)!,
+        );
         await expect(stack.getByRole('heading', { level: 3 })).toHaveText(
-          content.stack.map((g) => t.stack[g.id]),
+          placed.map((g) => t.stack[g.id]),
         );
         await expect(stack.locator('[data-stack-group]')).toHaveCount(5);
-        for (const [index, group] of content.stack.entries()) {
+        for (const [index, group] of placed.entries()) {
           await expect(stack.locator('[data-stack-group]').nth(index).locator('li')).toHaveText(
             chipLabels(group.items, t),
           );

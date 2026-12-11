@@ -20,6 +20,7 @@ export function Section({
   title,
   children,
   layout = 'stack',
+  aside,
 }: {
   id: string;
   icon: IconName;
@@ -27,6 +28,8 @@ export function Section({
   title: string;
   children: ReactNode;
   layout?: 'stack' | 'split' | 'framed';
+  /** framed only: the actions column, beside the heading and lead from lg up. */
+  aside?: ReactNode;
 }) {
   const heading = (
     <>
@@ -58,9 +61,12 @@ export function Section({
         </div>
       ) : layout === 'framed' ? (
         <Reveal className="rounded-feature-card bg-surface-2 p-48 max-sm:p-24">
-          <div className="max-w-[56ch]">
-            {heading}
-            {children}
+          <div className="grid gap-x-48 gap-y-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center xl:grid-cols-[minmax(0,1fr)_auto]">
+            <div>
+              {heading}
+              {children}
+            </div>
+            {aside}
           </div>
         </Reveal>
       ) : (

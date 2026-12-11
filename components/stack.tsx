@@ -6,13 +6,19 @@ import { Icon, type IconName } from './icon';
 import { Reveal } from './reveal';
 import { Section } from './section';
 
-/** Icon and grid span of each group (six columns on md and up: three rows of 2, then 3 + 3). */
+/** Placement order: Cloud (wide) and Quality fill row 1, then Backend, AI and Personal fill row 2. */
+const order: readonly StackGroup['id'][] = ['g2', 'g3', 'g1', 'g4', 'g5'];
+
+/**
+ * Icon and grid span of each group. Two columns from md (Cloud takes the full first row, then a
+ * 2x2 grid), three columns from lg (Cloud spans two columns of row 1, Quality closes it).
+ */
 const groups = {
-  g1: { icon: 'code-xml', span: 'md:col-span-2' },
+  g1: { icon: 'code-xml', span: '' },
   g2: { icon: 'cloud', span: 'md:col-span-2' },
-  g3: { icon: 'shield-check', span: 'md:col-span-2' },
-  g4: { icon: 'cpu', span: 'md:col-span-3' },
-  g5: { icon: 'folder-git-2', span: 'md:col-span-3' },
+  g3: { icon: 'shield-check', span: '' },
+  g4: { icon: 'cpu', span: '' },
+  g5: { icon: 'folder-git-2', span: '' },
 } as const satisfies Record<StackGroup['id'], { icon: IconName; span: string }>;
 
 /** Stack section (#stack): five groups of chips; translatable terms come from stack.terms. */
@@ -21,32 +27,34 @@ export function Stack({ lang }: { lang: Locale }) {
 
   return (
     <Section id="stack" icon="layers" eyebrowText={t.stack.eyebrow} title={t.stack.title}>
-      <div className="mt-24 grid grid-cols-1 gap-24 md:grid-cols-6">
-        {content.stack.map((group, index) => (
-          <Reveal key={group.id} index={index} className={groups[group.id].span}>
-            <div
-              data-stack-group
-              className="h-full rounded-cards border border-line bg-surface p-24 max-sm:p-16"
-            >
-              <h3 className="mb-16 flex items-center gap-8 text-title-sm font-semibold">
-                <span className="inline-flex size-32 items-center justify-center rounded-full bg-accent-wash text-accent-text">
-                  <Icon name={groups[group.id].icon} />
-                </span>
-                <span>{t.stack[group.id]}</span>
-              </h3>
-              <ul className="flex flex-wrap gap-8">
-                {chipLabels(group.items, t).map((label, index) => (
-                  <li
-                    key={`${index}-${label}`}
-                    className="rounded-tags bg-surface-2 px-12 py-4 text-meta font-medium"
-                  >
-                    {label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        ))}
+      <div className="mt-24 grid grid-cols-1 gap-24 md:grid-cols-2 lg:grid-cols-3">
+        {[...content.stack]
+          .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
+          .map((group, index) => (
+            <Reveal key={group.id} index={index} className={groups[group.id].span}>
+              <div
+                data-stack-group
+                className="h-full rounded-cards border border-line bg-surface p-24 max-sm:p-16"
+              >
+                <h3 className="mb-16 flex items-center gap-8 text-title-sm font-semibold">
+                  <span className="inline-flex size-32 items-center justify-center rounded-full bg-accent-wash text-accent-text">
+                    <Icon name={groups[group.id].icon} />
+                  </span>
+                  <span>{t.stack[group.id]}</span>
+                </h3>
+                <ul className="flex flex-wrap gap-8">
+                  {chipLabels(group.items, t).map((label, index) => (
+                    <li
+                      key={`${index}-${label}`}
+                      className="rounded-tags bg-surface-2 px-12 py-4 text-meta font-medium"
+                    >
+                      {label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          ))}
       </div>
     </Section>
   );

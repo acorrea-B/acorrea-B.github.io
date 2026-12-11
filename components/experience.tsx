@@ -40,7 +40,7 @@ export function Experience({ lang }: { lang: Locale }) {
         {t.experience.title}
       </h2>
 
-      <ul className="mt-24 grid grid-cols-3 gap-24 max-md:grid-cols-1">
+      <ul className="mt-24 grid grid-cols-3 gap-24 max-lg:grid-cols-1">
         {capabilities.map(({ id, icon }, index) => (
           <Reveal
             key={id}
@@ -48,18 +48,25 @@ export function Experience({ lang }: { lang: Locale }) {
             index={index}
             className="rounded-feature-card border border-line bg-surface p-24"
           >
-            <div data-capability>
-              <span className="inline-flex size-44 items-center justify-center rounded-full bg-accent-wash text-accent-text">
+            <div
+              data-capability
+              className="sm:max-lg:grid sm:max-lg:grid-cols-[44px_1fr] sm:max-lg:gap-x-16"
+            >
+              <span className="inline-flex size-44 items-center justify-center rounded-full bg-accent-wash text-accent-text sm:max-lg:row-span-2">
                 <Icon name={icon} size={20} />
               </span>
-              <h3 className="mt-16 text-title-sm font-semibold">{t.experience[id].t}</h3>
-              <p className="mt-8 text-body-md text-ink-muted">{t.experience[id].b}</p>
+              <h3 className="mt-16 text-title-sm font-semibold sm:max-lg:mt-0">
+                {t.experience[id].t}
+              </h3>
+              <p className="mt-8 text-body-md text-ink-muted sm:max-lg:mt-4">
+                {t.experience[id].b}
+              </p>
             </div>
           </Reveal>
         ))}
       </ul>
 
-      <div className="mt-48 max-w-[900px]">
+      <div className="mt-48">
         <Timeline
           items={timelineItems(t)}
           labels={{ expand: t.timeline.expand, collapse: t.timeline.collapse }}
