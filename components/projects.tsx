@@ -13,7 +13,7 @@ const cardClasses = 'rounded-cards border border-line bg-surface p-24 max-sm:p-1
 function ProjectBody({ project, t }: { project: Project; t: Dictionary }) {
   const text = t.projects[project.id];
   return (
-    <div className="min-w-0 flex-1">
+    <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-x-12 gap-y-4">
         <h3
           id={`project-${project.id}-title`}
