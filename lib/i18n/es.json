@@ -3,6 +3,30 @@
     "title": "Janier Alejandro Banguera Correa | Ingeniero Backend y Cloud",
     "description": "Portafolio de Janier Alejandro Banguera Correa, ingeniero backend y cloud."
   },
+  "brand": {
+    "name": "Janier Alejandro Banguera Correa"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido"
+  },
+  "nav": {
+    "label": "Principal",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "stack": "Stack",
+    "education": "Formación",
+    "contact": "Contacto"
+  },
+  "scheme": {
+    "label": "Esquema de color",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "footer": {
+    "copy": "© 2026 Janier Alejandro Banguera Correa",
+    "domain": "acorrea-b.com"
+  },
   "home": {
     "eyebrow": "Ingeniero Backend y Cloud",
     "title": "Janier Alejandro Banguera Correa",
@@ -12,6 +36,10 @@
   "language": {
     "label": "Idioma",
     "en": "English",
-    "es": "Español"
+    "es": "Español",
+    "short": {
+      "en": "EN",
+      "es": "ES"
+    }
   }
 }
