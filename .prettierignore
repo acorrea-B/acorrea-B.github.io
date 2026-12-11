@@ -10,3 +10,5 @@ package-lock.json
 # The legacy portfolio is served as-is until the new design replaces it.
 public/index.html
 public/styles.css
+# The approved design spec is copied byte for byte and must not be reformatted.
+docs/design/
