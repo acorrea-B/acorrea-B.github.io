@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 // Standing privacy rule: a phone number is never published. Everything under
 // public/ is served as-is, so no file there may carry a tel: link or a
-// phone-like digit sequence. The email address is allowed.
+// phone-like digit sequence. The email check lives in lib/content/content.test.ts.
 const PUBLIC_DIR = path.resolve(import.meta.dirname, '../../public');
 const TEXT_EXTENSIONS = new Set(['.html', '.css', '.js', '.mjs', '.txt', '.xml', '.json', '.svg']);
 
@@ -27,7 +27,7 @@ function listFiles(dir: string): string[] {
 const files = listFiles(PUBLIC_DIR).filter((f) => TEXT_EXTENSIONS.has(path.extname(f)));
 
 describe('public/ never publishes a phone number', () => {
-  it('scans at least the legacy page', () => {
+  it('scans at least the root page', () => {
     expect(files.map((f) => path.basename(f))).toContain('index.html');
   });
 

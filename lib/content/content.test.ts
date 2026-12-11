@@ -152,25 +152,24 @@ describe('public files (tests 5 and 6 extended to public/)', () => {
     .filter((f) => !/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf)$/i.test(f))
     .map((f) => ({ f, text: readFileSync(path.join(repo, f), 'utf8') }));
 
-  /** Occurrences of the email that are not part of a mailto: link (its href or its own text). */
-  const strayEmail = (text: string) =>
-    text
-      .replaceAll(/href="mailto:[^"]*"/g, '')
-      .replaceAll(new RegExp(`>\\s*${content.contact.email}\\s*<`, 'g'), '><')
-      .includes(content.contact.email);
+  /** The email, or anything shaped like one, in any form: public/ carries no email at all. */
+  const anyEmail = (text: string) =>
+    text.includes(content.contact.email) || /[\w.+-]+@[\w-]+\.[\w.]+/.test(text);
 
   it('contains no phone-like value in any public text file', () => {
     expect(publicText.filter(({ text }) => phonePattern.test(text)).map(({ f }) => f)).toEqual([]);
   });
 
-  it('carries the email only as a mailto link in any public text file', () => {
-    expect(publicText.filter(({ text }) => strayEmail(text)).map(({ f }) => f)).toEqual([]);
+  it('contains no email in any public text file', () => {
+    expect(publicText.filter(({ text }) => anyEmail(text)).map(({ f }) => f)).toEqual([]);
   });
 
-  it('flags a bare email and a phone in a public file, and accepts a mailto link', () => {
+  it('flags a bare email, a mailto link and a phone in a public file', () => {
     const email = content.contact.email;
-    expect(strayEmail(`<p>write to ${email}</p>`)).toBe(true);
-    expect(strayEmail(`<a href="mailto:${email}">${email}</a>`)).toBe(false);
+    expect(anyEmail(`<p>write to ${email}</p>`)).toBe(true);
+    expect(anyEmail(`<a href="mailto:${email}">write</a>`)).toBe(true);
+    expect(anyEmail('<p>someone@example.org</p>')).toBe(true);
+    expect(anyEmail('<a href="https://himalayas.app/@alejandrobcorrea">x</a>')).toBe(false);
     expect(phonePattern.test('<p>call 300 123 45 67</p>')).toBe(true);
   });
 });

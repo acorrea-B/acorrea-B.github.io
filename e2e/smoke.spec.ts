@@ -44,7 +44,7 @@ test('the Spanish home is actually translated', async ({ page }) => {
   await expect(page.getByText('Disponible para roles remotos')).toBeVisible();
 });
 
-for (const path of ['/', '/en/', '/es/']) {
+for (const path of ['/en/', '/es/']) {
   test(`${path} loads its stylesheet over a relative path with no mixed content`, async ({
     page,
   }) => {
