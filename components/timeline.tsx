@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 
 import type { Tone } from '@/lib/content';
 import type { TimelineItemView } from '@/lib/content/timeline';
@@ -38,6 +38,9 @@ const summaryClasses =
 const spineClasses =
   'absolute top-0 bottom-0 left-0 w-[3px] origin-top rounded-full bg-linear-to-b from-accent-fill to-evidence-text [transform:scaleY(var(--p,1))] in-[.js]:[--p:0] in-[.js]:motion-reduce:[--p:1]';
 
+/** Subscription of a value that never changes (used only to tell server from client). */
+const subscribeNever = () => () => {};
+
 /**
  * Interactive work timeline. One role is open at a time: activating a role (click, tap, Enter or
  * Space) opens it and closes the others; activating the open role closes it. The Expand all
@@ -58,6 +61,13 @@ export function Timeline({
   /** Heading shown on the left of the toggle. */
   heading?: ReactNode;
 }) {
+  // False in the server markup and until the page hydrates: without JavaScript nothing collapses,
+  // so the closed roles must not claim aria-expanded="false".
+  const hydrated = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false,
+  );
   const [all, setAll] = useState(false);
   const [openIds, setOpenIds] = useState<readonly number[]>(items[0] ? [items[0].id] : []);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -147,13 +157,14 @@ export function Timeline({
                       <button
                         type="button"
                         id={`tl-b-${item.id}`}
-                        aria-expanded={open}
+                        aria-labelledby={`tl-t-${item.id}`}
+                        aria-expanded={hydrated ? open : open || undefined}
                         aria-controls={`tl-p-${item.id}`}
                         onClick={() => toggleRole(item.id)}
                         className={`group flex w-full items-start justify-between gap-16 rounded-cards p-20 text-left max-sm:p-16 ${focusRing}`}
                       >
                         <span className="block min-w-0">
-                          <span className="block">
+                          <span id={`tl-t-${item.id}`} className="block">
                             <span className="font-semibold">{item.role}</span>
                             <span className="text-ink-muted"> · </span>
                             <span data-tl-co className={`font-semibold ${tone.text}`}>

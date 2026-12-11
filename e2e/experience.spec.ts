@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { getDictionary } from '../lib/i18n';
 import { contrastOf, langs, overflowX, revealAll, settle, widths } from './helpers';
 
-const roleButtons = (page: Page) => page.locator('#experience button[aria-expanded]');
+const roleButtons = (page: Page) => page.locator('#experience button[aria-controls]');
 const panels = (page: Page) => page.locator('#experience [data-tl-panel]');
 const states = (page: Page) =>
   roleButtons(page).evaluateAll((els) => els.map((el) => el.getAttribute('aria-expanded')));
@@ -28,6 +28,7 @@ test.describe('experience section', () => {
           section.getByRole('heading', { level: 3, name: t.timeline.title }),
         ).toBeVisible();
         await expect(roleButtons(page)).toHaveCount(4);
+        await expect(roleButtons(page).nth(1)).toHaveAttribute('aria-expanded', 'false'); // hydrated
         expect(await states(page)).toEqual(['true', 'false', 'false', 'false']);
 
         for (const box of await roleButtons(page).evaluateAll((els) =>
@@ -66,6 +67,7 @@ test.describe('experience section', () => {
   test('hovering a role with a mouse does not open it or move the content', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/en/');
+    await expect(roleButtons(page).nth(1)).toHaveAttribute('aria-expanded', 'false'); // hydrated
     await roleButtons(page).nth(1).scrollIntoViewIfNeeded();
     await roleButtons(page).nth(1).hover();
     expect(await states(page)).toEqual(['true', 'false', 'false', 'false']);
@@ -75,6 +77,7 @@ test.describe('experience section', () => {
     page,
   }) => {
     await page.goto('/en/');
+    await expect(roleButtons(page).nth(1)).toHaveAttribute('aria-expanded', 'false'); // hydrated
     await roleButtons(page).nth(0).focus();
     await page.keyboard.press('Tab');
     await expect(roleButtons(page).nth(1)).toBeFocused();
@@ -195,6 +198,8 @@ test.describe('experience section', () => {
       await expect(page.getByText(t.timeline[4].a5)).toBeVisible();
       await expect(page.getByText(t.timeline[2].a8)).toBeVisible();
       await expect(page.locator('#experience [data-reveal]').first()).toHaveCSS('opacity', '1');
+      // Nothing collapses without JavaScript, so no role claims to be collapsed (UX-T3-3).
+      expect(await states(page)).toEqual(['true', null, null, null]);
     });
   });
 });

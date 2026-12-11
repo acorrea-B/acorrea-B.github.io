@@ -4,7 +4,7 @@ import { getDictionary } from '../lib/i18n';
 import { contrastOf, langs, overflowX, revealAll, settle, widths } from './helpers';
 
 const toggle = (page: Page) => page.locator('#experience button[data-tl-toggle]');
-const roleButtons = (page: Page) => page.locator('#experience button[aria-expanded]');
+const roleButtons = (page: Page) => page.locator('#experience button[aria-controls]');
 const states = (page: Page) =>
   roleButtons(page).evaluateAll((els) => els.map((el) => el.getAttribute('aria-expanded')));
 const panelHeights = (page: Page) =>

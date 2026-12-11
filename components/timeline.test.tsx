@@ -19,14 +19,22 @@ describe('Timeline markup', () => {
 
       const items = host.querySelectorAll('[data-tl-item]');
       expect(items).toHaveLength(4);
-      const buttons = [...host.querySelectorAll('button[aria-expanded]')];
+      const buttons = [...host.querySelectorAll('button[aria-controls]')];
+      expect(buttons).toHaveLength(4);
+      // The server markup claims no collapsed state it cannot apply without JavaScript: the open
+      // role says expanded, the others carry no aria-expanded until the page hydrates.
       expect(buttons.map((b) => b.getAttribute('aria-expanded'))).toEqual([
         'true',
-        'false',
-        'false',
-        'false',
+        null,
+        null,
+        null,
       ]);
       for (const button of buttons) {
+        // The accessible name is the short "role · company" title, not the whole header.
+        const labelledby = button.getAttribute('aria-labelledby')!;
+        expect(host.querySelector(`#${labelledby}`)?.textContent).toMatch(
+          new RegExp(`^${t.timeline[1].role} · `),
+        );
         const panel = host.querySelector(`#${button.getAttribute('aria-controls')}`);
         expect(panel, 'aria-controls points at a panel').not.toBeNull();
         expect(button.closest('h4'), 'the button sits in a heading').not.toBeNull();
