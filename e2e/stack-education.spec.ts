@@ -17,8 +17,8 @@ test.describe('stack and education sections', () => {
 
         const stack = page.locator('#stack');
         await expect(stack.getByRole('heading', { level: 2 })).toHaveText(t.stack.title);
-        // Bento placement order: Cloud (the tall card), Backend, Quality, AI, Personal.
-        const placed = (['g2', 'g1', 'g3', 'g4', 'g5'] as const).map((id) =>
+        // Placement order: Cloud (the wide card), Quality, then Backend, AI, Personal.
+        const placed = (['g2', 'g3', 'g1', 'g4', 'g5'] as const).map((id) =>
           content.stack.find((g) => g.id === id)!,
         );
         await expect(stack.getByRole('heading', { level: 3 })).toHaveText(
