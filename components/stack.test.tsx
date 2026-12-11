@@ -24,8 +24,8 @@ describe('Stack', () => {
       expect(host.querySelector('h2')?.textContent).toBe(t.stack.title);
       expect(host.textContent).toContain(t.stack.eyebrow);
 
-      // Bento placement order: Cloud (the tall card), Backend, Quality, AI, Personal.
-      const placed = (['g2', 'g1', 'g3', 'g4', 'g5'] as const).map((id) =>
+      // Placement order: Cloud (the wide card), Quality, then Backend, AI, Personal.
+      const placed = (['g2', 'g3', 'g1', 'g4', 'g5'] as const).map((id) =>
         content.stack.find((g) => g.id === id)!,
       );
       const groups = [...host.querySelectorAll('[data-stack-group]')];

@@ -6,16 +6,16 @@ import { Icon, type IconName } from './icon';
 import { Reveal } from './reveal';
 import { Section } from './section';
 
-/** Placement order: Cloud first (the tall card), then Backend and Quality (row 1), AI and Personal (row 2). */
-const order: readonly StackGroup['id'][] = ['g2', 'g1', 'g3', 'g4', 'g5'];
+/** Placement order: Cloud (wide) and Quality fill row 1, then Backend, AI and Personal fill row 2. */
+const order: readonly StackGroup['id'][] = ['g2', 'g3', 'g1', 'g4', 'g5'];
 
 /**
- * Icon and grid span of each group. Two columns from md (Cloud takes the full first row), then a
- * symmetric bento from lg: three columns, two rows, Cloud spanning both rows of the first column.
+ * Icon and grid span of each group. Two columns from md (Cloud takes the full first row, then a
+ * 2x2 grid), three columns from lg (Cloud spans two columns of row 1, Quality closes it).
  */
 const groups = {
   g1: { icon: 'code-xml', span: '' },
-  g2: { icon: 'cloud', span: 'md:col-span-2 lg:col-span-1 lg:row-span-2' },
+  g2: { icon: 'cloud', span: 'md:col-span-2' },
   g3: { icon: 'shield-check', span: '' },
   g4: { icon: 'cpu', span: '' },
   g5: { icon: 'folder-git-2', span: '' },
