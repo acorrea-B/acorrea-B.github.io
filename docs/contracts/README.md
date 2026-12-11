@@ -4,7 +4,7 @@ One source of truth per contract. Implementers cite the `contract_ref` in their 
 
 | contract               | contract_ref                   | status | file                                                   |
 | ---------------------- | ------------------------------ | ------ | ------------------------------------------------------ |
-| portfolio-content-data | `portfolio-content-data@1.1.0` | ready  | [portfolio-content-data.md](portfolio-content-data.md) |
+| portfolio-content-data | `portfolio-content-data@1.2.0` | ready  | [portfolio-content-data.md](portfolio-content-data.md) |
 | seo-structured-data    | `seo-structured-data@1.1.0`    | ready  | [seo-structured-data.md](seo-structured-data.md)       |
 
 Versioning: additive change (new optional field, new key in both locales) bumps the minor version; removing, renaming or
