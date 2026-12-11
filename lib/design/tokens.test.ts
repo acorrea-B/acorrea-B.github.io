@@ -101,6 +101,22 @@ describe('design tokens in app/globals.css', () => {
     expect(block).toContain('--stagger-step: 0ms;');
   });
 
+  it('names the entrance animations and animates only opacity and transform', () => {
+    expect(css).toContain(
+      '--animate-card-in: card-in var(--duration-base) var(--ease-emphasized) both;',
+    );
+    expect(css).toContain(
+      '--animate-hero-rise: hero-rise var(--duration-long) var(--ease-emphasized) both;',
+    );
+    for (const name of ['card-in', 'hero-rise']) {
+      const body = css.match(new RegExp(`@keyframes ${name}\\s*\\{([\\s\\S]*?\\})\\s*\\}`))?.[1];
+      expect(body, `@keyframes ${name}`).toBeDefined();
+      const properties = [...(body ?? '').matchAll(/([a-z-]+):/g)].map((m) => m[1]);
+      expect(new Set(properties)).toEqual(new Set(['opacity', 'transform']));
+      expect(body).toContain('var(--enter-y)');
+    }
+  });
+
   it('has no hand-written .link class: links are utilities', () => {
     expect(css).not.toMatch(/\.link\b/);
   });
