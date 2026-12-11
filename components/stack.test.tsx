@@ -24,13 +24,17 @@ describe('Stack', () => {
       expect(host.querySelector('h2')?.textContent).toBe(t.stack.title);
       expect(host.textContent).toContain(t.stack.eyebrow);
 
+      // Bento placement order: Cloud (the tall card), Backend, Quality, AI, Personal.
+      const placed = (['g2', 'g1', 'g3', 'g4', 'g5'] as const).map((id) =>
+        content.stack.find((g) => g.id === id)!,
+      );
       const groups = [...host.querySelectorAll('[data-stack-group]')];
       expect(groups.map((g) => g.querySelector('h3')?.textContent)).toEqual(
-        content.stack.map((g) => t.stack[g.id]),
+        placed.map((g) => t.stack[g.id]),
       );
       groups.forEach((group, index) => {
         const chips = [...group.querySelectorAll('ul > li')].map((li) => li.textContent);
-        expect(chips).toEqual(chipLabels(content.stack[index]!.items, t));
+        expect(chips).toEqual(chipLabels(placed[index]!.items, t));
       });
     });
   }

@@ -27,7 +27,7 @@ function ProjectBody({ project, t }: { project: Project; t: Dictionary }) {
         </span>
         <span className="text-meta text-ink-muted">{text.when}</span>
       </div>
-      <p className="mt-8 max-w-[62ch] text-body-md text-ink-muted">{text.b}</p>
+      <p className="mt-8 text-body-md text-ink-muted">{text.b}</p>
       <ul className="mt-16 flex flex-wrap gap-8">
         {chipLabels(project.tech, t).map((label, index) => (
           <li
@@ -57,19 +57,22 @@ export function Projects({ lang }: { lang: Locale }) {
       eyebrowText={t.projects.selected.eyebrow}
       title={t.projects.selected.title}
     >
-      <ul aria-label={t.nav.projects} className="mt-24 flex flex-col gap-16">
+      <ul
+        aria-label={t.nav.projects}
+        className="mt-24 grid grid-cols-1 gap-16 lg:grid-cols-2 lg:gap-24"
+      >
         {content.projects.map((project, index) => (
           <Reveal key={project.id} as="li" index={index}>
-            <div data-project>
+            <div data-project className="h-full">
               {project.url ? (
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-labelledby={`project-${project.id}-title project-${project.id}-host project-${project.id}-new`}
-                  className={`flex items-center gap-24 hover:bg-surface-2 max-sm:gap-16 ${cardClasses} ${focusRing}`}
+                  className={`flex h-full items-start gap-24 hover:bg-surface-2 max-sm:gap-16 ${cardClasses} ${focusRing}`}
                 >
-                  <div className="min-w-0 flex-1">
+                  <div className="flex min-w-0 flex-1 flex-col self-stretch">
                     <ProjectBody project={project} t={t} />
                     <p className="mt-16 flex items-center gap-8 break-all font-mono text-meta text-ink">
                       <span className="text-ink-muted">
@@ -89,7 +92,7 @@ export function Projects({ lang }: { lang: Locale }) {
                   </span>
                 </a>
               ) : (
-                <div className={cardClasses}>
+                <div className={`flex h-full flex-col ${cardClasses}`}>
                   <ProjectBody project={project} t={t} />
                   <p className="mt-16 flex items-center gap-8 text-meta text-ink-muted">
                     <Icon name="lock" />
@@ -100,7 +103,7 @@ export function Projects({ lang }: { lang: Locale }) {
             </div>
           </Reveal>
         ))}
-        <Reveal as="li" index={content.projects.length}>
+        <Reveal as="li" index={content.projects.length} className="lg:col-span-2">
           <div
             data-project-soon
             className="rounded-cards border border-dashed border-line-strong p-24 max-sm:p-16"
