@@ -146,6 +146,35 @@ describe('email only in the data module (test 6)', () => {
   });
 });
 
+describe('public files (tests 5 and 6 extended to public/)', () => {
+  // Everything under public/ ships as is; binary assets are skipped, text files are scanned.
+  const publicText = walk('public')
+    .filter((f) => !/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|pdf)$/i.test(f))
+    .map((f) => ({ f, text: readFileSync(path.join(repo, f), 'utf8') }));
+
+  /** Occurrences of the email that are not part of a mailto: link (its href or its own text). */
+  const strayEmail = (text: string) =>
+    text
+      .replaceAll(/href="mailto:[^"]*"/g, '')
+      .replaceAll(new RegExp(`>\\s*${content.contact.email}\\s*<`, 'g'), '><')
+      .includes(content.contact.email);
+
+  it('contains no phone-like value in any public text file', () => {
+    expect(publicText.filter(({ text }) => phonePattern.test(text)).map(({ f }) => f)).toEqual([]);
+  });
+
+  it('carries the email only as a mailto link in any public text file', () => {
+    expect(publicText.filter(({ text }) => strayEmail(text)).map(({ f }) => f)).toEqual([]);
+  });
+
+  it('flags a bare email and a phone in a public file, and accepts a mailto link', () => {
+    const email = content.contact.email;
+    expect(strayEmail(`<p>write to ${email}</p>`)).toBe(true);
+    expect(strayEmail(`<a href="mailto:${email}">${email}</a>`)).toBe(false);
+    expect(phonePattern.test('<p>call 300 123 45 67</p>')).toBe(true);
+  });
+});
+
 describe('rich text (test 7)', () => {
   it('parses every rich value, with equal pill counts across locales and no angle brackets', () => {
     const en = richValues('en');

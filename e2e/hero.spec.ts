@@ -27,8 +27,9 @@ test.describe('hero', () => {
 
         for (const name of [ctas[lang].contact, ctas[lang].projects]) {
           const box = await page.getByRole('link', { name, exact: true }).boundingBox();
-          expect(box?.height, name).toBeGreaterThanOrEqual(44);
-          expect(box?.width, name).toBeGreaterThanOrEqual(44);
+          // 43.99 absorbs sub-pixel layout (a 44px target measured as 43.99997).
+          expect(box?.height, name).toBeGreaterThanOrEqual(43.99);
+          expect(box?.width, name).toBeGreaterThanOrEqual(43.99);
         }
         expect(await overflowX(page)).toBeLessThanOrEqual(0);
 

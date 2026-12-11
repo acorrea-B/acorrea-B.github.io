@@ -55,7 +55,9 @@ describe('SiteHeader', () => {
       const main = root.querySelector(`nav[aria-label="${t.nav.label}"]`);
       const hrefs = [...(main?.querySelectorAll('a') ?? [])].map((a) => a.getAttribute('href'));
       expect(hrefs).toEqual(
-        ['experience', 'projects', 'stack', 'education', 'contact'].map((id) => `/${lang}/#${id}`),
+        ['experience', 'projects', 'stack', 'education', 'about', 'contact'].map(
+          (id) => `/${lang}/#${id}`,
+        ),
       );
       expect(main?.textContent).toContain(t.nav.experience);
 
