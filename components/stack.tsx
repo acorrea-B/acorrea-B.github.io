@@ -27,7 +27,7 @@ export function Stack({ lang }: { lang: Locale }) {
 
   return (
     <Section id="stack" icon="layers" eyebrowText={t.stack.eyebrow} title={t.stack.title}>
-      <div className="mt-24 grid grid-cols-1 gap-24 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+      <div className="mt-24 grid grid-cols-1 gap-24 md:grid-cols-2 lg:grid-cols-3">
         {[...content.stack]
           .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id))
           .map((group, index) => (
