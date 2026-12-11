@@ -34,7 +34,7 @@ export function Hero({ lang }: { lang: Locale }) {
     <section
       data-hero
       aria-labelledby="hero-title"
-      className="mx-auto grid w-full max-w-page grid-cols-[1fr_320px] items-center gap-48 px-24 py-64 max-lg:grid-cols-1 max-lg:gap-32 max-md:py-48 max-sm:px-16 max-sm:py-32"
+      className="mx-auto grid w-full max-w-page grid-cols-[1fr_320px] items-center gap-48 px-24 py-64 max-xl:grid-cols-1 max-xl:gap-32 max-md:py-48 max-sm:px-16 max-sm:py-32"
     >
       <div>
         <p
@@ -93,7 +93,7 @@ export function Hero({ lang }: { lang: Locale }) {
           </a>
         </div>
       </div>
-      <ul className="flex flex-col gap-12 max-lg:grid max-lg:grid-cols-3 max-sm:grid-cols-1">
+      <ul className="flex flex-col gap-12 max-xl:grid max-xl:grid-cols-3 max-sm:grid-cols-1">
         {stats.map((n, index) => (
           <Reveal
             key={n}

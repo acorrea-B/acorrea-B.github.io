@@ -18,7 +18,7 @@ export function About({ lang }: { lang: Locale }) {
       <Reveal index={1}>
         <p
           data-about-body
-          className="max-w-[62ch] font-serif text-subheading leading-[1.5] text-ink max-sm:text-title-sm"
+          className="font-serif text-subheading leading-[1.5] text-ink max-sm:text-title-sm"
         >
           {t.about.body}
         </p>
