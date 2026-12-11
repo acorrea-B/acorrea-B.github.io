@@ -136,13 +136,13 @@ describe('no phone (test 5)', () => {
 });
 
 describe('email only in the data module (test 6)', () => {
-  it('occurs in exactly one source file, under lib/content', () => {
+  it('occurs in exactly one source file, lib/content/index.ts', () => {
     const email = content.contact.email;
     const hits = sourceFiles.filter((f) =>
       readFileSync(path.join(repo, f), 'utf8').includes(email),
     );
     expect(hits).toHaveLength(1);
-    expect(hits[0]).toMatch(/^lib\/content\//);
+    expect(hits).toEqual(['lib/content/index.ts']);
   });
 });
 
