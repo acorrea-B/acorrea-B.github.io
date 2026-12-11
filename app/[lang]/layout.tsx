@@ -6,6 +6,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { getDictionary, isLocale, locales } from '@/lib/i18n';
 import { schemeInitScript } from '@/lib/scheme';
+import { buildMetadata } from '@/lib/seo';
 
 import '../globals.css';
 
@@ -24,8 +25,7 @@ export const viewport: Viewport = { colorScheme: 'light dark' };
 export async function generateMetadata({ params }: Pick<LayoutProps, 'params'>): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  const { meta } = getDictionary(lang);
-  return { title: meta.title, description: meta.description };
+  return buildMetadata(lang);
 }
 
 const skipLink =
