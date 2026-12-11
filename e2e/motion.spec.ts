@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { revealAll } from './helpers';
+
 /** Starts recording layout shifts before any content loads; read them with `layoutShift`. */
 async function recordLayoutShift(page: Page) {
   await page.addInitScript(() => {
@@ -155,14 +157,8 @@ test.describe('reveal motion', () => {
       await page.setViewportSize({ width, height });
       await page.goto('/en/');
       await page.waitForLoadState('load');
-      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-      // Wait for the state, not for time: every item has entered and finished fading in.
-      await expect
-        .poll(async () =>
-          (await revealed(page)).every((i) => i.state === 'in' && i.opacity === '1'),
-        )
-        .toBe(true);
-      await page.evaluate(() => window.scrollTo(0, 0));
+      // Read the page through (waits for state, not time: every item entered and finished fading).
+      await revealAll(page);
       expect(await layoutShift(page)).toBe(0);
     });
   }

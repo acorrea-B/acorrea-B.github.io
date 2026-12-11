@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 
+import { Experience } from '@/components/experience';
 import { Hero } from '@/components/hero';
 import { isLocale } from '@/lib/i18n';
 
@@ -8,5 +9,10 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  return <Hero lang={lang} />;
+  return (
+    <>
+      <Hero lang={lang} />
+      <Experience lang={lang} />
+    </>
+  );
 }

@@ -7,6 +7,10 @@
 export const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring';
 
+/** Small uppercase label above a section title. */
+export const eyebrow =
+  'inline-flex items-center gap-8 text-label font-medium uppercase tracking-[0.1em] text-ink-muted';
+
 /** Pill button base: 44px target, medium weight, colour transition on state change. */
 const button = `inline-flex min-h-44 items-center justify-center gap-8 rounded-buttons px-24 text-body-md font-medium transition-colors duration-(--duration-short) ease-(--ease-standard) ${focusRing}`;
 

@@ -16,6 +16,29 @@ export async function settle(page: Page) {
   );
 }
 
+/**
+ * Reads the whole page through in 100px steps so every scroll-revealed item enters (an item that
+ * is jumped over is revealed only when it is scrolled back into view), then waits for the
+ * animations to end and returns to the top.
+ */
+export async function revealAll(page: Page) {
+  await page.evaluate(async () => {
+    for (let y = 0; y <= document.body.scrollHeight; y += 100) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+  });
+  // Items the fast pass skipped are scrolled to until they have entered (state, not time).
+  await page.waitForFunction(() => {
+    const pending = [...document.querySelectorAll<HTMLElement>('[data-reveal]')].filter(
+      (el) => el.dataset.reveal !== 'in' || getComputedStyle(el).opacity !== '1',
+    );
+    pending[0]?.scrollIntoView({ block: 'center' });
+    return pending.length === 0;
+  });
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
 /** Horizontal overflow of the document in CSS px; must be 0 or less. */
 export const overflowX = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
