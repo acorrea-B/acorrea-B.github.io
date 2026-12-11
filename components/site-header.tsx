@@ -9,6 +9,7 @@ export const sections = [
   { id: 'projects', icon: 'folder-git-2' },
   { id: 'stack', icon: 'layers' },
   { id: 'education', icon: 'graduation-cap' },
+  { id: 'about', icon: 'user' },
   { id: 'contact', icon: 'send' },
 ] as const satisfies readonly { id: string; icon: IconName }[];
 

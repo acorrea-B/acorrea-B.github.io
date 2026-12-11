@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 
+import { About } from '@/components/about';
+import { Contact } from '@/components/contact';
 import { Education } from '@/components/education';
 import { Experience } from '@/components/experience';
 import { Hero } from '@/components/hero';
@@ -19,6 +21,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <Projects lang={lang} />
       <Stack lang={lang} />
       <Education lang={lang} />
+      <About lang={lang} />
+      <Contact lang={lang} />
     </>
   );
 }

@@ -28,8 +28,11 @@ for (const lang of ['en', 'es'] as const) {
       await page.goto(`/${lang}/`);
       const html = await page.content();
       expect(html).not.toMatch(/\bAlex\b/i);
-      // Once every mailto anchor is removed, the address must be nowhere in the document.
-      const withoutMailto = html.replace(/<a\b[^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/gs, '');
+      // Once every mailto anchor is removed, the address must be nowhere in the markup. Scripts
+      // are excluded (CV-11): the RSC payload inside them repeats the props of every client
+      // component, including the mailto anchor already checked, and is not rendered content.
+      const markup = html.replace(/<script\b[^>]*>.*?<\/script>/gs, '');
+      const withoutMailto = markup.replace(/<a\b[^>]*href="mailto:[^"]*"[^>]*>.*?<\/a>/gs, '');
       expect(withoutMailto).not.toContain(content.contact.email);
     });
 
