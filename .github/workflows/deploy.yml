@@ -54,3 +54,23 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+  verify:
+    name: Verify the published site
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only reads the public site and the script from the repository.
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Pages needs a moment to propagate: the script retries each URL with exponential backoff.
+      - name: Verify pages, sitemap, robots and social images
+        run: bash scripts/verify-deploy.sh
+        env:
+          BASE_URL: https://acorrea-b.com
