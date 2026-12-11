@@ -14,16 +14,17 @@ test.describe('static Open Graph and Twitter images (S3)', () => {
 
       const ogImage = (await prop('og:image').getAttribute('content')) ?? '';
       const twitterImage = (await prop('twitter:image').getAttribute('content')) ?? '';
-      expect(ogImage).toMatch(new RegExp(`^https://acorrea-b\\.com/${lang}/opengraph-image`));
+      expect(ogImage).toBe(`https://acorrea-b.com/${lang}/og.png`);
       expect(twitterImage).toBe(ogImage);
       await expect(prop('og:image:width')).toHaveAttribute('content', '1200');
       await expect(prop('og:image:height')).toHaveAttribute('content', '630');
       await expect(prop('og:image:alt')).toHaveAttribute('content', /Janier Alejandro Banguera/);
-      await expect(prop('twitter:card')).toHaveAttribute('content', /^summary/);
+      await expect(prop('twitter:card')).toHaveAttribute('content', 'summary_large_image');
 
       // The URL is absolute on the public origin; the same file is served locally by path.
       const response = await request.get(new URL(ogImage).pathname);
       expect(response.status()).toBe(200);
+      expect(response.headers()['content-type']).toBe('image/png');
       const bytes = await response.body();
       expect([...bytes.subarray(0, 8)]).toEqual([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
       expect(bytes.readUInt32BE(16)).toBe(1200);

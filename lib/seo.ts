@@ -16,6 +16,9 @@ export function buildMetadata(lang: Locale): Metadata {
   const { meta, brand } = getDictionary(lang);
   const url = localeUrl(lang);
   const other = locales.filter((locale) => locale !== lang);
+  // A path ending in .png: Pages derives the content type from the extension. metadataBase makes it absolute.
+  const imagePath = `/${lang}/og.png`;
+  const alt = `${brand.name}, ${meta.jobTitle}`;
 
   return {
     metadataBase: new URL(siteOrigin),
@@ -35,9 +38,15 @@ export function buildMetadata(lang: Locale): Metadata {
       description: meta.description,
       url,
       locale: ogLocales[lang],
-      alternateLocale: other.map((locale) => ogLocales[locale]).join(','),
+      alternateLocale: other.map((locale) => ogLocales[locale]),
+      images: [{ url: imagePath, width: 1200, height: 630, alt }],
     },
-    twitter: { card: 'summary', title: meta.title, description: meta.description },
+    twitter: {
+      card: 'summary_large_image',
+      title: meta.title,
+      description: meta.description,
+      images: [{ url: imagePath, alt }],
+    },
     robots: { index: true, follow: true },
   };
 }

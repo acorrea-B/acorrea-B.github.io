@@ -2,16 +2,13 @@ import { ImageResponse } from 'next/og';
 
 import { getDictionary, isLocale, locales } from '@/lib/i18n';
 
-/** Rendered once per locale at build time (static export); also used as the Twitter image. */
-export const dynamic = 'force-static';
-export const contentType = 'image/png';
-export const size = { width: 1200, height: 630 };
-
 /**
- * Language-neutral alt text: the name. A per-locale alt would need generateImageMetadata, which
- * `output: 'export'` cannot expand together with the [lang] segment (it drops `lang` from the params).
+ * Rendered once per locale at build time (static export) to out/<lang>/og.png and used for both
+ * og:image and twitter:image. A route handler, not the opengraph-image file convention, because that
+ * emits an extension-less file that GitHub Pages serves as application/octet-stream.
  */
-export const alt = 'Janier Alejandro Banguera Correa';
+export const dynamic = 'force-static';
+const size = { width: 1200, height: 630 };
 
 type ImageProps = { params: Promise<{ lang: string }> };
 
@@ -25,7 +22,7 @@ const mutedInk = 'hsl(215 10% 68%)';
 const canvas = 'hsl(215 10% 8%)';
 const accent = 'hsl(215 80% 68%)';
 
-export default async function OpenGraphImage({ params }: ImageProps) {
+export async function GET(_request: Request, { params }: ImageProps) {
   const { lang } = await params;
   const { brand, meta } = getDictionary(isLocale(lang) ? lang : 'en');
 

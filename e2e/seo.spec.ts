@@ -58,7 +58,7 @@ test.describe('seo-structured-data@1.1.0 built head (tests 3, 6, 8)', () => {
       await expect(meta('og:type')).toHaveAttribute('content', 'website');
       await expect(meta('og:url')).toHaveAttribute('content', `${origin}/${lang}/`);
       await expect(meta('og:locale')).toHaveAttribute('content', lang === 'en' ? 'en_US' : 'es_CO');
-      await expect(meta('twitter:card')).toHaveAttribute('content', 'summary');
+      await expect(meta('twitter:card')).toHaveAttribute('content', 'summary_large_image');
 
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
         'content',

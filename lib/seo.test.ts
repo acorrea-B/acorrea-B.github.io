@@ -58,12 +58,21 @@ describe('seo-structured-data@1.1.0 metadata (tests 1 and 2)', () => {
         description: meta.description,
         url: `https://acorrea-b.com/${lang}/`,
         locale: lang === 'en' ? 'en_US' : 'es_CO',
-        alternateLocale: lang === 'en' ? 'es_CO' : 'en_US',
+        alternateLocale: [lang === 'en' ? 'es_CO' : 'en_US'],
+        images: [
+          {
+            url: `/${lang}/og.png`,
+            width: 1200,
+            height: 630,
+            alt: `${brand.name}, ${meta.jobTitle}`,
+          },
+        ],
       });
       expect(metadata.twitter).toMatchObject({
-        card: 'summary',
+        card: 'summary_large_image',
         title: meta.title,
         description: meta.description,
+        images: [{ url: `/${lang}/og.png`, alt: `${brand.name}, ${meta.jobTitle}` }],
       });
       expect(metadata.robots).toEqual({ index: true, follow: true });
     }
